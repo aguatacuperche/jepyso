@@ -1,5 +1,5 @@
 // What Jepyso is inside a Moodle course: the activity mod_jepyso
-// (https://github.com/OksigeniaSL/moodle-mod_jepyso) brings the builder and the player of the app (app.js),
+// (https://github.com/aguatacuperche/moodle-mod_jepyso) brings the builder and the player of the app (app.js),
 // and tools/construir-moodle.sh puts this module in the place of app/entorno.js, with the same exports. Its pages,
 // player.php and builder.php, say on #app who is there and in which activity. The person's sessions go to the course:
 // each one is sent when it is saved, through Moodle's own service for external functions, and what could not be sent
