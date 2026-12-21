@@ -1,0 +1,20 @@
+Provenance seal (OpenTimestamps)
+================================
+
+Repository:   OksigeniaSL/jepyso
+Holder:       Jepyso
+Commit:       0958bdf08550e8d76ce53bebcd856ecae8b7683d
+Tree:         1b0d24486358fb23b6eba70a6f531d77cbc17c9b
+Commit date:  2026-12-21T13:10:05+00:00
+Sealed (UTC): 2026-12-21T13:11:29Z
+Signed tag:   provenance-2026-12-21
+
+This file pins the state of the repository. Its .ots proof anchors it in the
+Bitcoin blockchain through OpenTimestamps: the content existed no later than
+the time of that block. The tree hash identifies the content alone, so a later
+copy with the same files has the same tree. The signed tag adds who sealed it.
+
+Verify:
+  git rev-parse 0958bdf08550e8d76ce53bebcd856ecae8b7683d^{tree}
+  ots verify jepyso-2026-12-21.manifest.txt.ots
+  git -c gpg.ssh.allowedSignersFile=provenance/allowed_signers verify-tag provenance-2026-12-21
