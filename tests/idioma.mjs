@@ -84,7 +84,7 @@ function revisarTextos(pantalla, textos) {
 }
 
 // Everything a person sees or hears read out on the page: the rendered text, the names given to controls and pictures,
-// the options of a list and the text the app puts in a field. The accessibility panel is Oksigenia's, with its own
+// the options of a list and the text the app puts in a field. The accessibility panel is a library, with its own
 // languages, in its shadow root; nothing hidden counts.
 function recoger() {
   const visible = (el) => !!el && (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0);

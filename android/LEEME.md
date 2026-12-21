@@ -2,9 +2,9 @@
 
 La app de Android de Jepyso es la misma web, empaquetada: abre `https://app.jepyso.com` a pantalla completa en el
 navegador del teléfono (Chrome u otro que lo admita), sin barra de direcciones. Es una *Trusted Web Activity* (TWA),
-la forma que tiene Google de publicar una web instalable en Google Play. Se publica a nombre de Oksigenia SL.
+la forma que tiene Google de publicar una web instalable en Google Play.
 
-- **Paquete:** `com.oksigenia.jepyso`. **Nombre:** Jepyso. **Versión:** 1.0.0 (código 1).
+- **Paquete:** `com.jepyso.app`. **Nombre:** Jepyso. **Versión:** 1.0.0 (código 1).
 - **Android:** desde el 7.0 (API 24); compilada y orientada a la API 36.
 - **Lo mismo que la web:** las rutinas, las fichas, el modo sin conexión y el trabajador son los de la web. La app no
   guarda nada aparte: los datos son los del navegador del teléfono para `app.jepyso.com`.
@@ -72,7 +72,7 @@ git diff android/
 ## La clave de subida
 
 - En `/home/eraorahan/Downloads/jepyso-local/android/jepyso-upload.jks`, fuera de git, con permisos 600.
-- Alias `oksigenia-jepyso`, RSA de 2048 bits, 10 000 días.
+- Alias `jepyso`, RSA de 2048 bits, 10 000 días.
 - La contraseña, la misma para el almacén y la clave, en
   `/home/eraorahan/Downloads/jepyso-local/android/jepyso-upload.pass` (permisos 600).
 - Huella SHA-256:
@@ -94,7 +94,7 @@ web tiene que decir qué app es suya. Lo dice en `https://app.jepyso.com/.well-k
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.oksigenia.jepyso",
+      "package_name": "com.jepyso.app",
       "sha256_cert_fingerprints": [
         "31:ED:AC:B0:6F:52:A8:51:A4:12:0C:C6:AF:FE:18:49:C8:8F:25:51:B8:CD:DC:A0:2A:05:48:8B:D0:CC:33:E6",
         "<la huella SHA-256 de la clave de firma de Google Play>"
@@ -116,8 +116,8 @@ Para comprobarlo, cuando el archivo esté publicado:
 
 - desde el ordenador, la API de Google:
   `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://app.jepyso.com&relation=delegate_permission/common.handle_all_urls`;
-- en un teléfono con la app instalada, `adb shell pm verify-app-links --re-verify com.oksigenia.jepyso` y después
-  `adb shell pm get-app-links com.oksigenia.jepyso`, que debe decir `app.jepyso.com: verified`.
+- en un teléfono con la app instalada, `adb shell pm verify-app-links --re-verify com.jepyso.app` y después
+  `adb shell pm get-app-links com.jepyso.app`, que debe decir `app.jepyso.com: verified`.
 
 Para probar el APK en un teléfono antes de publicar el archivo, Chrome puede saltarse la comprobación para esta web:
 con el teléfono en modo de depuración,

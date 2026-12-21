@@ -85,4 +85,4 @@ The code is under the GNU GPL v3 or later ([LICENSE](LICENSE)). The figures and 
 three.js and qrcode-generator are under the MIT licence, with their notices in `app/vendor/`. Red Hat Display, Text and Mono
 are under the SIL Open Font License 1.1, with its text in `app/fuentes/LICENSE`.
 
-© 2026 Oksigenia SL
+© 2026 Jepyso

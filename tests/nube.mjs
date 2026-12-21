@@ -116,7 +116,7 @@ async function rutasDeServicios(c) {
     fuera.add(new URL(route.request().url()).origin);
     return route.abort();
   });
-  // Oksigenia's licence check and its answer, signed with the test key: alive.
+  // Jepyso's licence check and its answer, signed with the test key: alive.
   await c.route('**/licencia.js', async (route) => {
     const r = await route.fetch();
     const cuerpo = (await r.text()).replace(/const CLAVE_PUBLICA = '[^']+'/, `const CLAVE_PUBLICA = '${publica}'`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the player of the Moodle activity (mod_oksigeniajepyso) into <plugin>/reproductor/, and its page into
+# Builds the player of the Moodle activity (mod_jepyso) into <plugin>/reproductor/, and its page into
 # <plugin>/templates/player.mustache: the strict copy of tools/construir.sh with what a Moodle plugin needs.
 #  - tools/moodle/entorno.js in the place of app/entorno.js: the course instead of the professional's people. With it
 #    go the modules only that one uses (people, cloud, licence, free files…), their texts and their styles: nothing in
@@ -19,7 +19,7 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PLUGIN=${1:?plugin folder}
-[ -f "$PLUGIN/version.php" ] && grep -q "mod_oksigeniajepyso" "$PLUGIN/version.php" || { echo "$PLUGIN is not mod_oksigeniajepyso" >&2; exit 1; }
+[ -f "$PLUGIN/version.php" ] && grep -q "mod_jepyso" "$PLUGIN/version.php" || { echo "$PLUGIN is not mod_jepyso" >&2; exit 1; }
 TODO=${2:-}
 # The free sample: twelve everyday exercises for the whole body, with no material but a chair, a mat or a firm support.
 MUESTRA="silla puente hombro sentadilla talones equilibrio plancha_rodillas bird_dog gato_camello almeja extension_rodilla rodilla_pecho"
@@ -36,7 +36,7 @@ rm -r "$W/conectar.html" "$W/libs/qrcode"
 # Nor the file that vouches for the Android app, which is app.jepyso.com's.
 rm -f "$W/.well-known/assetlinks.json" && rmdir "$W/.well-known"
 # The content of the package (the sample, the headers, the icon, the body map) under CC BY-SA 4.0, which the Moodle
-# Marketplace accepts as GPL-compatible (Oksigenia, 15-11-2026), with the sheets the twelve
+# Marketplace accepts as GPL-compatible (15-11-2026), with the sheets the twelve
 # movements are built from.
 cp "$ROOT/tools/moodle/LICENSE.md" "$ROOT/tools/moodle/CC-BY-SA-4.0.txt" "$W/modelos/"
 mkdir -p "$W/modelos/fichas"

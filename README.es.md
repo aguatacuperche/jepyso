@@ -85,4 +85,4 @@ El código, GNU GPL v3 o posterior ([LICENSE](LICENSE)). Las figuras y las ficha
 three.js y qrcode-generator, licencia MIT, con sus avisos en `app/vendor/`. Red Hat Display, Text y Mono, licencia SIL Open
 Font License 1.1, con su texto en `app/fuentes/LICENSE`.
 
-© 2026 Oksigenia SL
+© 2026 Jepyso

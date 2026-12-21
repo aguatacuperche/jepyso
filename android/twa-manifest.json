@@ -1,5 +1,5 @@
 {
-  "packageId": "com.oksigenia.jepyso",
+  "packageId": "com.jepyso.app",
   "host": "app.jepyso.com",
   "name": "Jepyso",
   "launcherName": "Jepyso",
@@ -18,7 +18,7 @@
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "jepyso-upload.jks",
-    "alias": "oksigenia-jepyso"
+    "alias": "jepyso"
   },
   "appVersionCode": 1,
   "appVersion": "1.0.0",

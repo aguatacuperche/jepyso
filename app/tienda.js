@@ -2,10 +2,11 @@
 // Enrique, 15-11-2026, docs/decisiones.md of hq): there, no prices, no buttons and no links to the purchase, only
 // «Amplía tu plan en nuestra web», and the licence that was bought is activated by its link or pasted. The app says it
 // is the one of the store by its start address (?app=android, android/twa-manifest.json) or, when a routine link opens
-// it, by the referrer Android gives (android-app://com.oksigenia.jepyso); it is kept for the rest of the visit.
+// it, by the referrer Android gives (android-app://com.jepyso.app); it is kept for the rest of the visit.
 import { idioma, t } from './idioma.js';
 
-const PAQUETE = 'android-app://com.oksigenia.jepyso';
+// Any package of Jepyso: the one of today and the one it replaces, while that one is still on phones.
+const PAQUETE = /^android-app:\/\/[\w.]*jepyso/;
 function deLaTienda() {
   let marcada = false;
   try {
@@ -13,7 +14,7 @@ function deLaTienda() {
   } catch {
     // Without storage: what the address and the referrer say now.
   }
-  const ahora = new URLSearchParams(location.search).get('app') === 'android' || document.referrer.startsWith(PAQUETE);
+  const ahora = new URLSearchParams(location.search).get('app') === 'android' || PAQUETE.test(document.referrer);
   if (ahora && !marcada) {
     try {
       sessionStorage.setItem('tienda', 'android');

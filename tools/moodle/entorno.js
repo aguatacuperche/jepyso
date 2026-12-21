@@ -1,5 +1,5 @@
-// What Jepyso is inside a Moodle course: the activity mod_oksigeniajepyso
-// (https://github.com/OksigeniaSL/moodle-mod_oksigeniajepyso) brings the builder and the player of the app (app.js),
+// What Jepyso is inside a Moodle course: the activity mod_jepyso
+// (https://github.com/OksigeniaSL/moodle-mod_jepyso) brings the builder and the player of the app (app.js),
 // and tools/construir-moodle.sh puts this module in the place of app/entorno.js, with the same exports. Its pages,
 // player.php and builder.php, say on #app who is there and in which activity. The person's sessions go to the course:
 // each one is sent when it is saved, through Moodle's own service for external functions, and what could not be sent
@@ -174,7 +174,7 @@ let delCurso = null;
 async function pedirSesiones() {
   if (!puede || delCurso) return;
   try {
-    const d = await llamar('mod_oksigeniajepyso_get_sessions', { cmid: Number(cm) });
+    const d = await llamar('mod_jepyso_get_sessions', { cmid: Number(cm) });
     const lista = JSON.parse(d.sessions);
     delCurso = (Array.isArray(lista) ? lista : []).map((x) => limpiarDia(x, true)).filter(Boolean);
   } catch {
@@ -224,7 +224,7 @@ export function alGuardar(clave) {
     const pendientes = almacen.leer(clave, []).filter((d) => hecho[claveDia(d)] !== forma(d));
     if (!pendientes.length) return mostrarEstado('guardado');
     try {
-      await llamar('mod_oksigeniajepyso_save_sessions', { cmid: Number(cm), sessions: JSON.stringify(pendientes) });
+      await llamar('mod_jepyso_save_sessions', { cmid: Number(cm), sessions: JSON.stringify(pendientes) });
     } catch {
       return mostrarEstado('pendiente');
     }

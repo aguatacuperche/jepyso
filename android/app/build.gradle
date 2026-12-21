@@ -21,7 +21,7 @@ plugins {
 }
 
 def twaManifest = [
-    applicationId: 'com.oksigenia.jepyso',
+    applicationId: 'com.jepyso.app',
     hostName: 'app.jepyso.com', // The domain being opened in the TWA.
     launchUrl: '/?app=android', // The start path for the TWA. Must be relative to the domain. ?app=android: the web knows it is the store's app (app/tienda.js).
     name: 'Jepyso', // The application name.
@@ -52,9 +52,9 @@ def twaManifest = [
 
 android {
     compileSdkVersion 36
-    namespace "com.oksigenia.jepyso"
+    namespace "com.jepyso.app"
     defaultConfig {
-        applicationId "com.oksigenia.jepyso"
+        applicationId "com.jepyso.app"
         minSdkVersion 24
         targetSdkVersion 36
         versionCode 1
@@ -158,7 +158,7 @@ android {
             if (keystore) {
                 storeFile file(keystore)
                 storePassword System.getenv('JEPYSO_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('JEPYSO_KEY_ALIAS') ?: 'oksigenia-jepyso'
+                keyAlias System.getenv('JEPYSO_KEY_ALIAS') ?: 'jepyso'
                 keyPassword System.getenv('JEPYSO_KEY_PASSWORD') ?: System.getenv('JEPYSO_KEYSTORE_PASSWORD')
             }
         }

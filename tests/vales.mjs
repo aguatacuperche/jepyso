@@ -1,4 +1,4 @@
-// The free files, five per Google account (app/vales.js), against a stand-in for Google's sign-in and for Oksigenia's
+// The free files, five per Google account (app/vales.js), against a stand-in for Google's sign-in and for Jepyso's
 // server, which signs the tickets with a key made for this test (licencia.js is served with its public half). Files
 // from before open after signing in; one with no room stays locked; a ticket keeps its file open with no sign-in after
 // a reload; a deleted file gives its place back, at once or with the next sign-in; and the paid version needs none.
@@ -18,7 +18,7 @@ const firmar = (datos) => {
 const CORREO = 'consulta.prueba@example.com';
 const token = `${b64({ alg: 'RS256' })}.${b64({ email: CORREO, exp: Math.floor(Date.now() / 1000) + 3600 })}.firma`;
 
-// Oksigenia's server: per account, the ids that hold a place. Four already taken on another device.
+// Jepyso's server: per account, the ids that hold a place. Four already taken on another device.
 const servidor = new Map([[CORREO, new Set(['otro01', 'otro02', 'otro03', 'otro04'])]]);
 const llamadas = [];
 async function api(route) {

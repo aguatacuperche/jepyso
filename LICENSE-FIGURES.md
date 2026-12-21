@@ -1,6 +1,6 @@
 # The figures of Jepyso
 
-Copyright © 2026 Oksigenia SL. All rights reserved.
+Copyright © 2026 Jepyso. All rights reserved.
 
 The 3D figures in `app/modelos/` (the `.glb` files: bodies, exercise movements and props, the bodies' clothes
 `ropa.png` and drawn muscles `musculos/`, and their stills in `posters/`), the exercise sheets and
@@ -9,7 +9,7 @@ content, not code: the GPL of this repository does not cover them.
 So are the body map traced from the body, `app/mapa.js`, the plaster headers in `app/imagenes/` and the icons in `app/iconos/`. `app/modelos/musculos.js` is code and is under the GPL like
 the rest, and so are the tools that make the map and the stills (`tools/mapa-cuerpo/`, `tools/posters/`).
 
-Oksigenia SL grants anyone who runs Jepyso the right to use these figures, unchanged, within Jepyso, to
+Jepyso grants anyone who runs it the right to use these figures, unchanged, within Jepyso, to
 build, send and follow exercise routines. They may not be copied, adapted, extracted or used in any other product or
 service, nor distributed apart from this repository.
 
@@ -21,4 +21,4 @@ the two bodies, those movements, props, sheets and stills, the plaster headers, 
 licensed under CC BY-SA 4.0 there, so that the plugin can be distributed under the GPL
 (`tools/moodle/LICENSE.md`).
 
-For anything else, write to Oksigenia SL at dev@oksigenia.cc.
+For anything else, write to privacidad@jepyso.com.

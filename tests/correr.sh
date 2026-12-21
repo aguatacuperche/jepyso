@@ -32,7 +32,7 @@ python3 -I "$HERE/servir.py" "$PORT" "$APP" ${CSP:+--csp} >/dev/null 2>&1 &
 SERVER=$!
 # The copy of the Moodle activity, with the whole library, as tools/construir-moodle.sh makes it.
 PLUGIN=$(mktemp -d)
-echo '<?php // mod_oksigeniajepyso' > "$PLUGIN/version.php"
+echo '<?php // mod_jepyso' > "$PLUGIN/version.php"
 "$HERE/../tools/construir-moodle.sh" "$PLUGIN" --todo >/dev/null
 python3 -I "$HERE/servir.py" $((PORT + 1)) "$PLUGIN/reproductor" >/dev/null 2>&1 &
 MOODLE=$!

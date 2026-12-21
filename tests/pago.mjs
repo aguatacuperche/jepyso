@@ -9,13 +9,11 @@ globalThis.localStorage = { getItem: (k) => guardado[k] ?? null, setItem: (k, v)
 const { esDePago, limite } = await import(`file://${(await import('node:path')).resolve(app)}/personas.js`);
 const en = (hostname, pathname) => (globalThis.location = { hostname, pathname });
 
-en('jepyso.oksigenia.com', '/');
+en('app.jepyso.com', '/');
 assert.equal(esDePago(), false, 'la dirección pública acepta la versión de pago sin licencia');
 assert.equal(limite(), 5);
-en('oksigenia.com', '/demo/jepyso/app/index.html');
-assert.equal(esDePago(), false, 'la copia del escaparate acepta la versión de pago sin licencia');
-en('aravo.oksigenia.com', '/eq/b/ejercicios/index.html');
-assert.equal(esDePago(), false, 'el banco, que también es público, acepta la versión de pago sin licencia');
+en('example.com', '/copia/jepyso/index.html');
+assert.equal(esDePago(), false, 'una copia en otro servidor público acepta la versión de pago sin licencia');
 en('127.0.0.1', '/index.html');
 assert.equal(esDePago(), true, 'en el portátil no se puede probar la versión de pago');
 console.log('pago: sin licencia, solo se enciende en el portátil');

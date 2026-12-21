@@ -1,5 +1,5 @@
 # Serves a folder on 127.0.0.1, like python -m http.server. With --csp it sends the content policy of the device bench
-# (aravo.oksigenia.com/eq/b/), so the walk catches what a strict host blocks, such as inline style attributes: the
+# (a host with a strict content policy), so the walk catches what a strict host blocks, such as inline style attributes: the
 # browser reports each one as a console error. Its style-src is the same as in app/index.html (tests/csp.mjs checks
 # that both say the same).
 # Usage: python3 -I servir.py <port> <folder> [--csp]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright 2026 Oksigenia SL
+# Copyright 2026 Jepyso
 # SPDX-License-Identifier: Apache-2.0
 #
 # Builds the Android app of Jepyso: the signed bundle (AAB) for Google Play and a signed universal APK to install on

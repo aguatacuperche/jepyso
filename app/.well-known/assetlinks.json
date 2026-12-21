@@ -5,6 +5,18 @@
     ],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.jepyso.app",
+      "sha256_cert_fingerprints": [
+        "E8:99:66:4C:30:7E:E8:77:15:A5:A4:2A:2D:D0:2A:09:97:ED:A4:80:F9:CB:1B:55:34:4C:86:03:18:1A:A8:56"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.oksigenia.jepyso",
       "sha256_cert_fingerprints": [
         "C4:18:34:34:75:47:43:FE:F1:6E:4C:9A:C3:1E:DA:7C:62:2C:DD:78:B1:D8:66:33:3C:F8:7C:27:DF:20:46:C9",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copyright 2026 Oksigenia SL
+// Copyright 2026 Jepyso
 // SPDX-License-Identifier: Apache-2.0
 //
 // Regenerates the Android project of Jepyso (a Trusted Web Activity that opens https://app.jepyso.com) from
@@ -99,7 +99,7 @@ async function main() {
         '            if (keystore) {',
         '                storeFile file(keystore)',
         "                storePassword System.getenv('JEPYSO_KEYSTORE_PASSWORD')",
-        "                keyAlias System.getenv('JEPYSO_KEY_ALIAS') ?: 'oksigenia-jepyso'",
+        "                keyAlias System.getenv('JEPYSO_KEY_ALIAS') ?: 'jepyso'",
         "                keyPassword System.getenv('JEPYSO_KEY_PASSWORD') ?: System.getenv('JEPYSO_KEYSTORE_PASSWORD')",
         '            }',
         '        }',

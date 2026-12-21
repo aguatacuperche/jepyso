@@ -11,7 +11,7 @@ import { chromium } from 'playwright-core';
 const base = process.argv[2];
 const plantilla = readFileSync(process.argv[3], 'utf8');
 const SITIO = 'http://moodle.localhost';
-const PLUGIN = `${SITIO}/mod/oksigeniajepyso`;
+const PLUGIN = `${SITIO}/mod/jepyso`;
 const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const fallos = [];
 const comprobar = (bien, que) => bien || fallos.push(que);
@@ -32,7 +32,7 @@ async function curso(contexto, { puede = true, sesiones = [], codigo = '', idiom
   await contexto.route(`${PLUGIN}/reproductor/**`, async (ruta) => {
     const u = new URL(ruta.request().url());
     try {
-      const respuesta = await ruta.fetch({ url: `${base}${u.pathname.replace('/mod/oksigeniajepyso/reproductor', '')}${u.search}` });
+      const respuesta = await ruta.fetch({ url: `${base}${u.pathname.replace('/mod/jepyso/reproductor', '')}${u.search}` });
       await ruta.fulfill({ response: respuesta });
     } catch {
       // The builder closes itself once the routine is back in the form, with its pictures still on the way.
@@ -51,7 +51,7 @@ async function curso(contexto, { puede = true, sesiones = [], codigo = '', idiom
     if (u.searchParams.get('sesskey') !== curso.sesskey) {
       return ruta.fulfill({ contentType: 'application/json', body: JSON.stringify([{ error: true, exception: { errorcode: 'invalidsesskey' } }]) });
     }
-    if (llamada.methodname === 'mod_oksigeniajepyso_get_sessions') {
+    if (llamada.methodname === 'mod_jepyso_get_sessions') {
       curso.leidas += 1;
       return ruta.fulfill({ contentType: 'application/json', body: JSON.stringify([{ error: false, data: { sessions: JSON.stringify(sesiones) } }]) });
     }
@@ -98,7 +98,7 @@ try {
   await pag.click('dialog.hoja-corregir [data-c="guardar"]');
   await pag.waitForFunction(() => document.querySelector('.moodle-estado')?.dataset.estado === 'guardado' && document.querySelector('.moodle-estado').textContent.includes('Guardado en el curso'));
   const ultima = c.llegado.at(-1);
-  comprobar(ultima?.metodo === 'mod_oksigeniajepyso_save_sessions' && ultima.cmid === 7 && ultima.sesskey === 'clave1', `no llama al servicio del curso como debe (${JSON.stringify(ultima)})`);
+  comprobar(ultima?.metodo === 'mod_jepyso_save_sessions' && ultima.cmid === 7 && ultima.sesskey === 'clave1', `no llama al servicio del curso como debe (${JSON.stringify(ultima)})`);
   comprobar(ultima?.sesiones.length === 1 && ultima.sesiones[0].sinApp === true && ultima.sesiones[0].e[0].m === 3,
     `no manda solo la sesión nueva (${JSON.stringify(ultima?.sesiones)})`);
 
@@ -162,7 +162,7 @@ try {
   await vista.goto(`${PLUGIN}/view.php?id=7`);
   await vista.evaluate(() => {
     window.addEventListener('message', (ev) => { window.recibida = ev.data; });
-    window.ventana = window.open('/mod/oksigeniajepyso/builder.php?course=3&calidad=baja#plantillas', 'jepyso-armar');
+    window.ventana = window.open('/mod/jepyso/builder.php?course=3&calidad=baja#plantillas', 'jepyso-armar');
   });
   const armar = await vista.waitForEvent('popup');
   armar.on('pageerror', (e) => errores.push(e.message));
@@ -187,7 +187,7 @@ try {
   const recibida = await (await vista.waitForFunction(() => window.recibida)).jsonValue();
   comprobar(recibida?.tipo === 'jepyso-rutina' && /^[dj]\./.test(recibida.codigo || ''), `el formulario no recibe la rutina (${JSON.stringify(recibida)})`);
   const rutina = await vista.evaluate(async (cod) => {
-    const d = await import('/mod/oksigeniajepyso/reproductor/datos.js');
+    const d = await import('/mod/jepyso/reproductor/datos.js');
     return d.decodificar(cod);
   }, recibida?.codigo || 'j.e30');
   comprobar(rutina.e?.length === 13 && rutina.para === '' && rutina.w === 3 && rutina.k === 3 && rutina.g === undefined, `la rutina devuelta no es la de Otago A para toda la clase (${rutina.e?.length}, «${rutina.para}», ${rutina.w})`);
@@ -195,7 +195,7 @@ try {
   // Again, on an activity that already has a routine (here a whole link of one): the builder opens with it, not with
   // what this browser built last.
   const otra = await vista.evaluate(async (cod) => {
-    const d = await import('/mod/oksigeniajepyso/reproductor/datos.js');
+    const d = await import('/mod/jepyso/reproductor/datos.js');
     const r = await d.decodificar(cod);
     return d.codificar({ ...r, e: r.e.slice(0, 2), de: 'Carmen' });
   }, recibida?.codigo || 'j.e30');
@@ -204,7 +204,7 @@ try {
     campo.id = 'id_routine';
     campo.value = `https://example.org/app/#r=${cod}`;
     document.body.append(campo);
-    window.open('/mod/oksigeniajepyso/builder.php?course=3&calidad=baja', 'jepyso-armar-2');
+    window.open('/mod/jepyso/builder.php?course=3&calidad=baja', 'jepyso-armar-2');
   }, otra);
   const armar2 = await vista.waitForEvent('popup');
   armar2.on('pageerror', (e) => errores.push(e.message));

@@ -1,6 +1,6 @@
 # The content of the player in the Moodle plugin: CC BY-SA 4.0
 
-Copyright © 2026 Oksigenia SL.
+Copyright © 2026 Jepyso.
 
 What the player of the Moodle activity brings that is content, not code, is licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0), compatible with the GNU GPL v3. Its text is in
