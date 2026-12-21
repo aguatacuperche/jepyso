@@ -1,4 +1,4 @@
-// jepyso.com: the «Accesibilidad» link opens Oksigenia's accessibility panel (no floating button over the page), the
+// jepyso.com: the «Accesibilidad» link opens the accessibility panel (no floating button over the page), the
 // goniometer switches light and dark, and the scrollbar is the wall-bar ladder.
 import '/espaldera.js';
 

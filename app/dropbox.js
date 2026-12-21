@@ -5,7 +5,7 @@
 import { t } from './idioma.js';
 import { pedirPermiso, canjear } from './oauth.js';
 
-// Oksigenia's Dropbox app «Jepyso» (scoped, app folder only, public client with PKCE). Public by design: it names the
+// Jepyso's Dropbox app «Jepyso» (scoped, app folder only, public client with PKCE). Public by design: it names the
 // app, and there is no secret.
 export const CLAVE = 'ea6864u2uckm0dw';
 const AUTORIZAR = 'https://www.dropbox.com/oauth2/authorize';

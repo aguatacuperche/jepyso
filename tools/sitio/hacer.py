@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Builds jepyso.com, the starting page of Jepyso, into a folder: home, privacy, terms and legal notice, in Spanish
-and English, with the app's look (the plaster studio), Oksigenia's signature and the accessibility panel.
+"""Builds jepyso.com, the starting page of Jepyso, into a folder: home, pricing, privacy and terms, in Spanish
+and English, with the app's look (the plaster studio) and the accessibility panel.
 Usage: python3 -B tools/sitio/hacer.py [destination]      (default: dist/sitio)
-The texts live here; the privacy policy and the terms are the ones published on oksigenia.com (agents/jepyso/docs in
-hq). The app is at APP; change it in one place if its address changes."""
+The texts live here. The app is at APP; change it in one place if its address changes."""
 import hashlib
 import html
 import json
@@ -21,30 +20,21 @@ SITIO = 'https://jepyso.com'
 PLAY = 'https://play.google.com/store/apps/details?id=com.oksigenia.jepyso'  # the Android app (a TWA of APP)
 INDEXNOW = 'a82c52154787ee1d911b4ccb67a68f07'
 ACTUALIZADO = {'es': '16 de noviembre de 2026', 'en': '16 November 2026'}
-PANEL_V = '0.13.0'
+PANEL_V = '0.14.0'
 
-# --- The company, as in oksigenia.com's legal notice.
-EMPRESA = {
-    'nombre': 'Oksigenia SL',
-    'cif': 'B24911489',
-    'duns': '473104228',
-    'direccion': 'c/o Lafuente Asesores, Calle Heraclio Sánchez 17, 38204 La Laguna, Santa Cruz de Tenerife, España',
-    'registro': 'Inscrita en el Registro Mercantil de Santa Cruz de Tenerife, Hoja TF-76081.',
-    'registro_en': 'Registered in the Commercial Registry of Santa Cruz de Tenerife, sheet TF-76081.',
-    'correo': 'privacidad@jepyso.com',
-}
+# --- Where to write.
+CORREO = 'privacidad@jepyso.com'
+CORREO_PRIVACIDAD = 'privacidad@jepyso.com'
 
 RUTAS = {
-    'es': {'inicio': '/', 'precios': '/precios/', 'privacidad': '/privacidad/', 'condiciones': '/condiciones/', 'aviso': '/aviso-legal/'},
-    'en': {'inicio': '/en/', 'precios': '/en/pricing/', 'privacidad': '/en/privacy/', 'condiciones': '/en/terms/', 'aviso': '/en/legal/'},
+    'es': {'inicio': '/', 'precios': '/precios/', 'privacidad': '/privacidad/', 'condiciones': '/condiciones/'},
+    'en': {'inicio': '/en/', 'precios': '/en/pricing/', 'privacidad': '/en/privacy/', 'condiciones': '/en/terms/'},
 }
 PIE = {
-    'es': {'precios_corto': 'Precios', 'precios': 'Planes y precios', 'privacidad': 'Privacidad', 'condiciones': 'Condiciones de uso', 'aviso': 'Aviso legal', 'acceso': 'Accesibilidad',
-           'firma': 'Jepyso, un producto de Oksigenia', 'sello': 'Comprueba la seguridad de esta web', 'oscuro': 'Modo oscuro', 'otra': 'English', 'abrir': 'Abrir la app',
-           'redes': 'Oksigenia en las redes', 'en_red': 'Oksigenia en {red}'},
-    'en': {'precios_corto': 'Pricing', 'precios': 'Plans and pricing', 'privacidad': 'Privacy', 'condiciones': 'Terms of use', 'aviso': 'Legal notice', 'acceso': 'Accessibility',
-           'firma': 'Jepyso, an Oksigenia product', 'sello': 'Check this website’s security', 'oscuro': 'Dark mode', 'otra': 'Español', 'abrir': 'Open the app',
-           'redes': 'Oksigenia on social media', 'en_red': 'Oksigenia on {red}'},
+    'es': {'precios_corto': 'Precios', 'precios': 'Planes y precios', 'privacidad': 'Privacidad', 'condiciones': 'Condiciones de uso', 'acceso': 'Accesibilidad',
+           'oscuro': 'Modo oscuro', 'otra': 'English', 'abrir': 'Abrir la app'},
+    'en': {'precios_corto': 'Pricing', 'precios': 'Plans and pricing', 'privacidad': 'Privacy', 'condiciones': 'Terms of use', 'acceso': 'Accessibility',
+           'oscuro': 'Dark mode', 'otra': 'Español', 'abrir': 'Open the app'},
 }
 
 e = html.escape
@@ -58,21 +48,6 @@ _ASSETS = ('estilos.css', 'tema.js', 'sitio.js', 'espaldera.js', 'portada.js')
 VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read()
                                   for f in _ASSETS)).hexdigest()[:10]
 
-# Oksigenia's space in the footer: its accounts, as on oksigenia.com and ayvurenda.com (same order and icons, from
-# redes.json). Enrique, 16-11-2026: «para que Oksigenia tenga su espacio».
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redes.json'), encoding='utf-8') as _f:
-    REDES = json.load(_f)
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logo-oksigenia.svg'), encoding='utf-8') as _f:
-    LOGO_OKSIGENIA = _f.read().strip()  # the symbol of oksigenia.com's logo, in the colour of the text
-CORREO_OKSIGENIA = 'contacto@oksigenia.com'
-
-
-def redes(lengua):
-    p = PIE[lengua]
-    enlaces = ''.join(f'<li><a href="{e(r["url"])}" aria-label="{e(p["en_red"].format(red=r["red"]))}" rel="me">{r["svg"]}</a></li>' for r in REDES)
-    return f'<ul class="redes" aria-label="{e(p["redes"])}">{enlaces}</ul>'
-
-
 # --- How the page shows when shared (WhatsApp, Telegram, X…): the card of each language, drawn by tarjeta.mjs.
 TARJETA_ALT = {
     'es': 'La figura de Jepyso hace un puente de glúteo en un estudio de escayola, junto al titular «La rutina que envías, al ritmo que marcas»',
@@ -82,18 +57,17 @@ LOCALE = {'es': 'es_ES', 'en': 'en_GB'}
 
 
 def datos_estructurados(lengua, clave):
-    """schema.org for the search engines and the assistants, on the home and the pricing page: Oksigenia (the same
-    @id as oksigenia.com), the site and the app with its three plans."""
+    """schema.org for the search engines and the assistants, on the home and the pricing page: Jepyso, the site and the
+    app with its three plans."""
     if clave not in ('inicio', 'precios'):
         return ''
     r = RUTAS[lengua]
-    org = 'https://oksigenia.com/#organization'
+    org = f'{SITIO}/#organization'
     planes = [{'@type': 'Offer', 'name': nombre, 'price': re.sub(r'[^0-9]', '', precio), 'priceCurrency': 'EUR',
                'description': re.sub(r'<[^>]+>', '', texto), 'url': f'{SITIO}{r["precios"]}'}
               for nombre, precio, _, texto, *_ in T[lengua]['planes']]
     grafo = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Organization', '@id': org, 'name': 'Oksigenia', 'legalName': EMPRESA['nombre'], 'url': 'https://oksigenia.com/',
-         'logo': 'https://oksigenia.com/logo-512.png', 'email': CORREO_OKSIGENIA, 'sameAs': [x['url'] for x in REDES]},
+        {'@type': 'Organization', '@id': org, 'name': 'Jepyso', 'url': f'{SITIO}/', 'logo': f'{SITIO}/apple-touch-icon.png', 'email': CORREO},
         {'@type': 'WebSite', '@id': f'{SITIO}/#website', 'url': f'{SITIO}/', 'name': 'Jepyso', 'inLanguage': lengua,
          'publisher': {'@id': org}},
         {'@type': 'WebApplication', '@id': f'{SITIO}/#app', 'name': 'Jepyso', 'url': APP, 'description': T[lengua]['desc'],
@@ -164,18 +138,11 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
       <a href="{r['precios']}">{p['precios']}</a>
       <a href="{r['privacidad']}">{p['privacidad']}</a>
       <a href="{r['condiciones']}">{p['condiciones']}</a>
-      <a href="{r['aviso']}">{p['aviso']}</a>
       <button type="button" class="enlace-acceso" data-acceso>{p['acceso']}</button>
+      <a class="pie-correo" href="mailto:{CORREO}">{CORREO}</a>
     </nav>
-    <div class="pie-oksigenia">
-      <div class="oksigenia">
-        <a class="oksigenia-marca" href="https://oksigenia.com{'/en' if lengua == 'en' else ''}" aria-label="Oksigenia">{LOGO_OKSIGENIA}<span aria-hidden="true">Oksigenia</span></a>
-        <p class="firma"><a href="https://oksigenia.com{'/en' if lengua == 'en' else ''}">{p['firma']}</a><a href="mailto:{CORREO_OKSIGENIA}">{CORREO_OKSIGENIA}</a><a href="https://checker.oksigenia.com/sello/jepyso.com/">{p['sello']}</a></p>
-      </div>
-      {redes(lengua)}
-    </div>
   </footer>
-  <oksigenia-access-panel trigger="none" locale="{lengua}" position="bottom-left" storage-key="jepyso-sitio"
+  <oksigenia-access-panel trigger="none" branding="none" locale="{lengua}" position="bottom-left" storage-key="jepyso-sitio"
     controls="text-size,line-height,letter-spacing,readable-font,dyslexia-font,contrast,highlight-links,colorblind,reading-guide,big-cursor,big-targets,pause-anim,focus"></oksigenia-access-panel>
 </body>
 </html>
@@ -183,7 +150,7 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
 
 
 # --- Plans and pricing (Enrique, 15-11-2026, docs/decisiones.md of hq). Sold only here, on the web: the app of Google
-# Play sells nothing. The payment links are Oksigenia's (Stripe); each one asks for the email of the cloud account
+# Play sells nothing. The payment links (Stripe) each ask for the email of the cloud account
 # (Google Drive, Dropbox or OneDrive) the licence goes to.
 PAGO = {
     'profesional': 'https://buy.stripe.com/cNieVe4k4c0Q8Xc3gXbAs0q',
@@ -209,8 +176,8 @@ PRECIOS = {
         <li>La licencia es de por vida: no caduca ni se renueva.</li>
         <li>Las versiones nuevas y las mejoras van incluidas, sin pagar más, mientras Jepyso se mantenga.</li>
         <li>Jepyso puede dejar de mantenerse algún día. Su código es libre, así que quien quiera puede seguirlo, y tu licencia sigue funcionando con la última versión publicada.</li>
-        <li>Si cambias de cuenta o de nube, escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a> y te enviamos la licencia para la cuenta nueva. Las fichas se llevan con el archivo de copia.</li>
-        <li>El pago lo procesa Stripe: Oksigenia no ve los datos de tu tarjeta.</li>
+        <li>Si cambias de cuenta o de nube, escríbenos a <a href="mailto:{CORREO}">{CORREO}</a> y te enviamos la licencia para la cuenta nueva. Las fichas se llevan con el archivo de copia.</li>
+        <li>El pago lo procesa Stripe: Jepyso no ve los datos de tu tarjeta.</li>
         <li>El uso de Jepyso se rige por sus <a href="/condiciones/">condiciones de uso</a>, y los datos, por su <a href="/privacidad/">política de privacidad</a>.</li>
       </ul>
     </section>'''),
@@ -232,8 +199,8 @@ PRECIOS = {
         <li>The licence is for life: it does not expire and is not renewed.</li>
         <li>New versions and improvements are included, at no extra cost, for as long as Jepyso is maintained.</li>
         <li>Jepyso may stop being maintained one day. Its code is free, so anyone who wants can carry it on, and your licence keeps working with the last published version.</li>
-        <li>If you change account or cloud, write to us at <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a> and we send you the licence for the new account. Your files go with the backup file.</li>
-        <li>Payment is processed by Stripe: Oksigenia never sees your card details.</li>
+        <li>If you change account or cloud, write to us at <a href="mailto:{CORREO}">{CORREO}</a> and we send you the licence for the new account. Your files go with the backup file.</li>
+        <li>Payment is processed by Stripe: Jepyso never sees your card details.</li>
         <li>The use of Jepyso is governed by its <a href="/en/terms/">terms of use</a>, and data by its <a href="/en/privacy/">privacy policy</a>.</li>
       </ul>
     </section>'''),
@@ -318,7 +285,7 @@ T = {
         'metodo_p': 'Pones hasta dónde puede llegar, de 0 a 10. Si la persona la pasa, se le dice y el día te sale marcado. A la mañana siguiente se le pregunta cómo estaba la zona al levantarse. Es el modelo de control del dolor, el más citado para dosificar el ejercicio cuando hay molestia.',
         'regla_aria': 'Escala de molestia de 0 a 10, aceptable hasta 5; el martes llegó a 7 y salió marcado',
         'aceptable': 'Aceptable', 'hoy': 'Hoy', 'marcado': 'Martes, marcado',
-        'datos_h': 'Oksigenia no recibe nada',
+        'datos_h': 'Jepyso no recibe nada',
         'datos_p': 'Ni la rutina, ni lo que hace la persona, ni sus molestias: Jepyso no tiene servidor de datos.',
         'tu_tel': ('Tu teléfono', 'Tus fichas, y con un plan, también en tu nube'),
         'su_tel': ('Su teléfono', 'Lo que apunta se queda ahí hasta que te lo envía'),
@@ -366,7 +333,7 @@ T = {
         'metodo_p': 'You set how far it may go, from 0 to 10. If the person goes past it, they are told and the day is flagged for you. The next morning they are asked how the area felt when they got up. It is the pain-monitoring model, the most cited for dosing exercise when there is discomfort.',
         'regla_aria': 'Discomfort scale from 0 to 10, acceptable up to 5; on Tuesday it reached 7 and was flagged',
         'aceptable': 'Acceptable', 'hoy': 'Today', 'marcado': 'Tuesday, flagged',
-        'datos_h': 'Oksigenia receives nothing',
+        'datos_h': 'Jepyso receives nothing',
         'datos_p': 'Not the routine, not what the person does, not their discomfort: Jepyso has no data server.',
         'tu_tel': ('Your phone', 'Your files, and with a plan, in your own cloud too'),
         'su_tel': ('Their phone', 'What they record stays there until they send it to you'),
@@ -490,7 +457,7 @@ def inicio(lengua):
       <p class="planes-nota">{t['planes_nota']}</p>
     </section>
     <section class="bloque-sala donde">
-      <div class="tesela"><h3>{e(c[0])}</h3><p>{e(c[1])}</p><a class="boton secundario" href="mailto:contacto@oksigenia.com">{e(c[2])}</a></div>
+      <div class="tesela"><h3>{e(c[0])}</h3><p>{e(c[1])}</p><a class="boton secundario" href="mailto:{CORREO}">{e(c[2])}</a></div>
     </section>
     <section class="sala-cierre">
       <h2>{e(t['cierre'])}</h2>
@@ -566,9 +533,9 @@ def texto_legal(titulo, actualizado, bloques):
 
 PRIVACIDAD = {
     'es': ('Política de privacidad de Jepyso', f'Última actualización: {ACTUALIZADO["es"]}.', [
-        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D.</p>',
-        '<h2>Oksigenia no guarda tus datos</h2>',
-        '<p>Jepyso no tiene servidor de datos: todo lo que maneja se queda en tus aparatos o en tu propia nube. Un servidor de Oksigenia lleva solo dos cosas, sin saber qué hay en tus fichas: la cuenta de las fichas gratis de cada profesional y si cada licencia de pago sigue vigente.</p>',
+        '<p>Con Jepyso, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D.</p>',
+        '<h2>Jepyso no guarda tus datos</h2>',
+        '<p>Jepyso no tiene servidor de datos: todo lo que maneja se queda en tus aparatos o en tu propia nube. Su servidor lleva solo dos cosas, sin saber qué hay en tus fichas: la cuenta de las fichas gratis de cada profesional y si cada licencia de pago sigue vigente.</p>',
         '<ul>',
         '<li><strong>Las rutinas</strong> viajan dentro del enlace que envía el profesional. Al abrirlo, esa parte del enlace no llega a ningún servidor: la lee el navegador de quien lo abre. Mientras va de un aparato a otro, viaja como cualquier mensaje de la aplicación con la que se envía (WhatsApp, Telegram u otra), con las condiciones de esa aplicación.</li>',
         '<li><strong>Lo que apunta la persona</strong> (repeticiones, molestia y, si quiere, una nota) se guarda en su navegador y, si quiere, se lo envía al profesional por WhatsApp o Telegram, como un enlace más.</li>',
@@ -579,19 +546,19 @@ PRIVACIDAD = {
         '<li><strong>El recordatorio en el calendario</strong> es un archivo que se hace en tu teléfono y abre tu propio calendario; no pasa por ningún servidor.</li>',
         '<li><strong>La voz</strong> que guía la serie son grabaciones que vienen con la app, con voz de mujer o de hombre, a elegir; si una no está a mano, la dice una voz del propio teléfono. Lo que dice no se envía a ninguna parte.</li>',
         '<li><strong>La app de Android</strong> es esta misma web, empaquetada: guarda lo mismo, en el mismo sitio, y no pide permisos del teléfono.</li>',
-        '<li><strong>Si compras una licencia</strong>, el pago lo procesa Stripe: Oksigenia no ve los datos de tu tarjeta. Guardamos lo que hace falta para enviarte la licencia y la factura: tu nombre, tu correo y el de la cuenta de la nube de la licencia.</li>',
-        '<li><strong>Para borrar lo que guarda el servidor</strong> de la versión gratis (la huella de tu cuenta y el código de cada ficha), borra tus fichas en la app o escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.</li>',
+        '<li><strong>Si compras una licencia</strong>, el pago lo procesa Stripe: Jepyso no ve los datos de tu tarjeta. Guardamos lo que hace falta para enviarte la licencia y la factura: tu nombre, tu correo y el de la cuenta de la nube de la licencia.</li>',
+        f'<li><strong>Para borrar lo que guarda el servidor</strong> de la versión gratis (la huella de tu cuenta y el código de cada ficha), borra tus fichas en la app o escríbenos a <a href="mailto:{CORREO}">{CORREO}</a>.</li>',
         '</ul>',
         '<h2>Uso de los datos de Google</h2>',
-        '<p>El uso que hace Jepyso de la información recibida de las API de Google, y su transferencia a cualquier otra aplicación, cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de las API de Google</a>, incluidos los requisitos de uso limitado. Jepyso usa esos datos solo para guardar y leer tus fichas en tu Drive, para comprobar tu licencia y para contar las fichas gratis de tu cuenta; no los vende, no los cede, no los usa para publicidad y nadie de Oksigenia los lee.</p>',
+        '<p>El uso que hace Jepyso de la información recibida de las API de Google, y su transferencia a cualquier otra aplicación, cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de las API de Google</a>, incluidos los requisitos de uso limitado. Jepyso usa esos datos solo para guardar y leer tus fichas en tu Drive, para comprobar tu licencia y para contar las fichas gratis de tu cuenta; no los vende, no los cede, no los usa para publicidad y nadie los lee.</p>',
         '<h2>Sin rastreo</h2>',
         '<p>Jepyso y esta página no usan cookies de publicidad ni de análisis, ni rastreadores de terceros.</p>',
-        f'<h2>Contacto</h2><p>Para cualquier pregunta sobre privacidad, o para ejercer tus derechos: <a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a>.</p>',
+        f'<h2>Contacto</h2><p>Para cualquier pregunta sobre privacidad, o para ejercer tus derechos: <a href="mailto:{CORREO_PRIVACIDAD}">{CORREO_PRIVACIDAD}</a>.</p>',
     ]),
     'en': ('Jepyso privacy policy', f'Last updated: {ACTUALIZADO["en"]}.', [
-        '<p>Jepyso is an app by Oksigenia SL (see the <a href="/en/legal/">legal notice</a>). With it, an exercise professional builds routines and sends them to each person as a link; the person does them on their phone, following a 3D figure.</p>',
-        '<h2>Oksigenia does not keep your data</h2>',
-        '<p>Jepyso has no data server: everything it handles stays on your devices or in your own cloud. An Oksigenia server keeps only two things, without knowing what is in your files: the count of each professional’s free files and whether each paid licence is still valid.</p>',
+        '<p>With Jepyso, an exercise professional builds routines and sends them to each person as a link; the person does them on their phone, following a 3D figure.</p>',
+        '<h2>Jepyso does not keep your data</h2>',
+        '<p>Jepyso has no data server: everything it handles stays on your devices or in your own cloud. Its server keeps only two things, without knowing what is in your files: the count of each professional’s free files and whether each paid licence is still valid.</p>',
         '<ul>',
         '<li><strong>Routines</strong> travel inside the link the professional sends. When it is opened, that part of the link never reaches a server: the browser of whoever opens it reads it. On its way from one device to another, it travels like any message of the app used to send it (WhatsApp, Telegram or another), under that app’s terms.</li>',
         '<li><strong>What the person records</strong> (repetitions, discomfort and, if they like, a note) is kept in their browser and, if they want, sent to the professional over WhatsApp or Telegram, as one more link.</li>',
@@ -602,77 +569,53 @@ PRIVACIDAD = {
         '<li><strong>The calendar reminder</strong> is a file made on your phone that opens your own calendar; it goes through no server.</li>',
         '<li><strong>The voice</strong> that guides a set is recordings that come with the app, a woman’s or a man’s voice, as you choose; if one is not at hand, a voice of the phone itself says it. Nothing it says is sent anywhere.</li>',
         '<li><strong>The Android app</strong> is this same website, packaged: it keeps the same things in the same place and asks for no phone permissions.</li>',
-        '<li><strong>If you buy a licence</strong>, payment is processed by Stripe: Oksigenia never sees your card details. We keep what is needed to send you the licence and the invoice: your name, your email and that of the licence’s cloud account.</li>',
-        '<li><strong>To delete what the server keeps</strong> for the free version (the fingerprint of your account and the code of each file), delete your files in the app or write to us at <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.</li>',
+        '<li><strong>If you buy a licence</strong>, payment is processed by Stripe: Jepyso never sees your card details. We keep what is needed to send you the licence and the invoice: your name, your email and that of the licence’s cloud account.</li>',
+        f'<li><strong>To delete what the server keeps</strong> for the free version (the fingerprint of your account and the code of each file), delete your files in the app or write to us at <a href="mailto:{CORREO}">{CORREO}</a>.</li>',
         '</ul>',
         '<h2>Use of Google user data</h2>',
-        '<p>Jepyso’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Jepyso uses that data only to save and read your files in your Drive, to check your licence and to count your account’s free files; it does not sell it, share it, use it for advertising, and no one at Oksigenia reads it.</p>',
+        '<p>Jepyso’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Jepyso uses that data only to save and read your files in your Drive, to check your licence and to count your account’s free files; it does not sell it, share it, use it for advertising, and no one reads it.</p>',
         '<h2>No tracking</h2>',
         '<p>Jepyso and this site use no advertising or analytics cookies and no third-party trackers.</p>',
-        f'<h2>Contact</h2><p>For any privacy question, or to exercise your rights: <a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a>.</p>',
+        f'<h2>Contact</h2><p>For any privacy question, or to exercise your rights: <a href="mailto:{CORREO_PRIVACIDAD}">{CORREO_PRIVACIDAD}</a>.</p>',
     ]),
 }
 
 CONDICIONES = {
     'es': ('Condiciones de uso de Jepyso', f'Última actualización: {ACTUALIZADO["es"]}.', [
-        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D. Al usar Jepyso aceptas estas condiciones.</p>',
+        '<p>Con Jepyso, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D. Al usar Jepyso aceptas estas condiciones.</p>',
         '<h2>Quién decide la rutina</h2><p>La rutina de cada persona la decide su profesional: los ejercicios, el ritmo, las series y la molestia que se acepta. Jepyso es la herramienta con la que la envía y la sigue; no diagnostica, no receta y no sustituye al profesional.</p>',
         '<h2>Si haces una rutina</h2><p>Hazla como te la indicó tu profesional. Si notas una molestia mayor de la acordada, para y cuéntaselo. Para y avisa a quien te dio la rutina si notas un dolor fuerte o distinto del de siempre, mareo, dolor en el pecho, falta de aire, u hormigueo o dolor que baja por un brazo o una pierna. No hace falta cuenta ni instalar nada, y la rutina no cuesta nada a quien la hace.</p>',
-        '<h2>Si envías rutinas</h2><p>Las rutinas que envías y lo que apuntas de cada persona son tuyos, y eres tú quien responde de ellos ante tus pacientes o clientes. Jepyso los guarda en tu navegador y, en la versión de pago, en tu propia nube (Google Drive, Dropbox o OneDrive); Oksigenia no los recibe (ver la <a href="/privacidad/">política de privacidad</a>). Haz copia de vez en cuando: si borras los datos del navegador y no tienes copia ni nube conectada, se pierden.</p>',
+        '<h2>Si envías rutinas</h2><p>Las rutinas que envías y lo que apuntas de cada persona son tuyos, y eres tú quien responde de ellos ante tus pacientes o clientes. Jepyso los guarda en tu navegador y, en la versión de pago, en tu propia nube (Google Drive, Dropbox o OneDrive); a Jepyso no le llegan (ver la <a href="/privacidad/">política de privacidad</a>). Haz copia de vez en cuando: si borras los datos del navegador y no tienes copia ni nube conectada, se pierden.</p>',
         '<h2>Versión gratuita y versión de pago</h2><p>Enviar rutinas por un enlace es gratis, y la versión gratis guarda las fichas de hasta cinco personas por cuenta de Google. La versión de pago añade, entre otras cosas, las fichas de más personas, según el plan, guardadas en tu nube; se activa con una licencia personal, ligada a la cuenta de tu nube, y su precio y lo que incluye se indican al contratarla.</p>',
-        '<h2>Los ejercicios y las figuras</h2><p>Las figuras en 3D, sus movimientos y los textos de los ejercicios son de Oksigenia SL: puedes usarlos dentro de Jepyso, pero no copiarlos para otros fines. El código de la aplicación es software libre (GNU GPL v3 o posterior) y está publicado en <a href="https://github.com/OksigeniaSL/jepyso">github.com/OksigeniaSL/jepyso</a>.</p>',
-        '<h2>Cambios y disponibilidad</h2><p>Jepyso se mejora a menudo: pueden cambiar sus pantallas, sus ejercicios y estas condiciones. Si cambian estas condiciones, se actualiza la fecha de arriba. Se ofrece tal como está, y Oksigenia pone el cuidado razonable en que funcione bien.</p>',
+        '<h2>Los ejercicios y las figuras</h2><p>Las figuras en 3D, sus movimientos y los textos de los ejercicios son propios de Jepyso: puedes usarlos dentro de la aplicación, pero no copiarlos para otros fines. El código de la aplicación es software libre (GNU GPL v3 o posterior).</p>',
+        '<h2>Cambios y disponibilidad</h2><p>Jepyso se mejora a menudo: pueden cambiar sus pantallas, sus ejercicios y estas condiciones. Si cambian estas condiciones, se actualiza la fecha de arriba. Se ofrece tal como está, con el cuidado razonable para que funcione bien.</p>',
         '<h2>Ley</h2><p>Estas condiciones se rigen por la ley española.</p>',
-        f'<h2>Contacto</h2><p>Para cualquier pregunta: <a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a>.</p>',
+        f'<h2>Contacto</h2><p>Para cualquier pregunta: <a href="mailto:{CORREO_PRIVACIDAD}">{CORREO_PRIVACIDAD}</a>.</p>',
     ]),
     'en': ('Jepyso terms of use', f'Last updated: {ACTUALIZADO["en"]}.', [
-        '<p>Jepyso is an app by Oksigenia SL (see the <a href="/en/legal/">legal notice</a>). With it, an exercise professional builds routines and sends them to each person as a link; the person does them on their phone, following a 3D figure. By using Jepyso you accept these terms.</p>',
+        '<p>With Jepyso, an exercise professional builds routines and sends them to each person as a link; the person does them on their phone, following a 3D figure. By using Jepyso you accept these terms.</p>',
         '<h2>Who decides the routine</h2><p>Each person’s routine is decided by their professional: the exercises, the pace, the sets and the discomfort that is acceptable. Jepyso is the tool they use to send it and follow it up; it does not diagnose, does not prescribe and does not replace the professional.</p>',
         '<h2>If you do a routine</h2><p>Do it as your professional set it. If you feel more discomfort than agreed, stop and tell them. Stop and tell whoever gave you the routine if you feel a strong or unusual pain, dizziness, chest pain, shortness of breath, or tingling or pain running down an arm or a leg. You need no account and nothing to install, and the routine costs nothing to the person who does it.</p>',
-        '<h2>If you send routines</h2><p>The routines you send and what you record about each person are yours, and you answer for them to your patients or clients. Jepyso keeps them in your browser and, in the paid version, in your own cloud (Google Drive, Dropbox or OneDrive); Oksigenia does not receive them (see the <a href="/en/privacy/">privacy policy</a>). Keep a copy now and then: if you clear your browser’s data and have no copy and no cloud connected, they are lost.</p>',
+        '<h2>If you send routines</h2><p>The routines you send and what you record about each person are yours, and you answer for them to your patients or clients. Jepyso keeps them in your browser and, in the paid version, in your own cloud (Google Drive, Dropbox or OneDrive); Jepyso does not receive them (see the <a href="/en/privacy/">privacy policy</a>). Keep a copy now and then: if you clear your browser’s data and have no copy and no cloud connected, they are lost.</p>',
         '<h2>Free and paid versions</h2><p>Sending routines as a link is free, and the free version keeps the files of up to five people per Google account. The paid version adds, among other things, the files of more people, depending on the plan, kept in your cloud; it is switched on with a personal licence, tied to your cloud account, and its price and what it includes are shown when you buy it.</p>',
-        '<h2>Exercises and figures</h2><p>The 3D figures, their movements and the exercise texts belong to Oksigenia SL: you can use them within Jepyso, but not copy them for other purposes. The app’s code is free software (GNU GPL v3 or later) and is published at <a href="https://github.com/OksigeniaSL/jepyso">github.com/OksigeniaSL/jepyso</a>.</p>',
-        '<h2>Changes and availability</h2><p>Jepyso is improved often: its screens, its exercises and these terms may change. If these terms change, the date above is updated. It is provided as it is, and Oksigenia takes reasonable care that it works well.</p>',
+        '<h2>Exercises and figures</h2><p>The 3D figures, their movements and the exercise texts are Jepyso’s own: you can use them within the app, but not copy them for other purposes. The app’s code is free software (GNU GPL v3 or later).</p>',
+        '<h2>Changes and availability</h2><p>Jepyso is improved often: its screens, its exercises and these terms may change. If these terms change, the date above is updated. It is provided as it is, with reasonable care taken that it works well.</p>',
         '<h2>Law</h2><p>These terms are governed by Spanish law.</p>',
-        f'<h2>Contact</h2><p>For any question: <a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a>.</p>',
+        f'<h2>Contact</h2><p>For any question: <a href="mailto:{CORREO_PRIVACIDAD}">{CORREO_PRIVACIDAD}</a>.</p>',
     ]),
 }
 
-AVISO = {
-    'es': ('Aviso legal', f'Última actualización: {ACTUALIZADO["es"]}.', [
-        '<p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), estos son los datos de quien está detrás de jepyso.com y de la aplicación Jepyso.</p>',
-        '<h2>Datos identificativos</h2>',
-        f'<dl class="datos-empresa"><dt>Denominación social</dt><dd>{EMPRESA["nombre"]}</dd><dt>CIF</dt><dd>{EMPRESA["cif"]}</dd><dt>D-U-N-S®</dt><dd>{EMPRESA["duns"]}</dd><dt>Dirección de contacto</dt><dd>{e(EMPRESA["direccion"])}</dd><dt>Datos registrales</dt><dd>{EMPRESA["registro"]}</dd><dt>Correo</dt><dd><a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a></dd><dt>Dominios</dt><dd>jepyso.com y app.jepyso.com</dd></dl>',
-        '<p>La dirección postal corresponde a Lafuente Asesores, asesoría externa con sede en La Laguna (Tenerife) autorizada por Oksigenia SL para recibir comunicaciones y notificaciones. Lafuente Asesores no forma parte de Oksigenia SL; actúa solo como destinatario de correspondencia administrativa.</p>',
-        '<h2>Propiedad intelectual e industrial</h2><p>El diseño de esta web y de la aplicación, sus textos, las figuras en 3D y sus movimientos pertenecen a Oksigenia SL. El código de la aplicación es software libre (GNU GPL v3 o posterior). OKSIGENIA® es una marca registrada. Google Play es una marca de Google LLC.</p>',
-        '<h2>Contenidos</h2><p>Oksigenia SL no responde de la legalidad de otros sitios web a los que se pueda llegar desde esta web. Puede cambiar esta web y la aplicación sin previo aviso para mantenerlas al día.</p>',
-        '<h2>Uso</h2><p>Quien usa esta web y la aplicación se compromete a hacerlo de forma adecuada, sin actividades ilícitas ni contrarias a la buena fe. El uso de la aplicación se rige además por sus <a href="/condiciones/">condiciones de uso</a>, y los datos, por su <a href="/privacidad/">política de privacidad</a>.</p>',
-        '<h2>Ley aplicable y jurisdicción</h2><p>La ley aplicable es la española. Para resolver cualquier conflicto, Oksigenia SL y el usuario se someten a los juzgados y tribunales del domicilio del usuario cuando tenga la condición de consumidor y, si no, a los de Santa Cruz de Tenerife.</p>',
-    ]),
-    'en': ('Legal notice', f'Last updated: {ACTUALIZADO["en"]}.', [
-        '<p>Under article 10 of the Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), these are the details of who is behind jepyso.com and the Jepyso app.</p>',
-        '<h2>Company details</h2>',
-        f'<dl class="datos-empresa"><dt>Company name</dt><dd>{EMPRESA["nombre"]}</dd><dt>Tax ID (CIF)</dt><dd>{EMPRESA["cif"]}</dd><dt>D-U-N-S®</dt><dd>{EMPRESA["duns"]}</dd><dt>Contact address</dt><dd>{e(EMPRESA["direccion"])}</dd><dt>Registration</dt><dd>{EMPRESA["registro_en"]}</dd><dt>Email</dt><dd><a href="mailto:{EMPRESA["correo"]}">{EMPRESA["correo"]}</a></dd><dt>Domains</dt><dd>jepyso.com and app.jepyso.com</dd></dl>',
-        '<p>The postal address is that of Lafuente Asesores, an external advisory firm in La Laguna (Tenerife) authorised by Oksigenia SL to receive communications and notifications. Lafuente Asesores is not part of Oksigenia SL; it only receives administrative mail.</p>',
-        '<h2>Intellectual and industrial property</h2><p>The design of this site and of the app, their texts, the 3D figures and their movements belong to Oksigenia SL. The app’s code is free software (GNU GPL v3 or later). OKSIGENIA® is a registered trademark. Google Play is a trademark of Google LLC.</p>',
-        '<h2>Content</h2><p>Oksigenia SL is not responsible for the lawfulness of other websites reachable from this one. It may change this site and the app without notice to keep them up to date.</p>',
-        '<h2>Use</h2><p>Whoever uses this site and the app agrees to do so properly, with no unlawful activity or activity contrary to good faith. The use of the app is also governed by its <a href="/en/terms/">terms of use</a>, and data by its <a href="/en/privacy/">privacy policy</a>.</p>',
-        '<h2>Applicable law and jurisdiction</h2><p>Spanish law applies. To settle any dispute, Oksigenia SL and the user submit to the courts of the user’s place of residence when they are a consumer and, otherwise, to those of Santa Cruz de Tenerife.</p>',
-    ]),
-}
 
 
 # --- What the search engines show under the legal pages.
 DESC_LEGAL = {
     'es': {
-        'privacidad': 'Qué datos maneja Jepyso y dónde se quedan: la rutina va dentro del enlace, lo que apunta la persona se queda en su teléfono y las fichas, en tus aparatos o en tu nube. Oksigenia no guarda tus datos.',
-        'condiciones': 'Las condiciones para usar Jepyso, la app de rutinas de ejercicio por enlace de Oksigenia SL, y sus planes de pago único.',
-        'aviso': 'Quién está detrás de Jepyso: Oksigenia SL, con sus datos de registro y de contacto.',
+        'privacidad': 'Qué datos maneja Jepyso y dónde se quedan: la rutina va dentro del enlace, lo que apunta la persona se queda en su teléfono y las fichas, en tus aparatos o en tu nube. Jepyso no guarda tus datos.',
+        'condiciones': 'Las condiciones para usar Jepyso, la app de rutinas de ejercicio por enlace, y sus planes de pago único.',
     },
     'en': {
-        'privacidad': 'What data Jepyso handles and where it stays: the routine travels inside the link, what the person records stays on their phone, and your files stay on your devices or in your own cloud. Oksigenia keeps none of your data.',
-        'condiciones': 'The terms for using Jepyso, Oksigenia SL’s app for exercise routines sent as a link, and its one-payment plans.',
-        'aviso': 'Who is behind Jepyso: Oksigenia SL, with its registration and contact details.',
+        'privacidad': 'What data Jepyso handles and where it stays: the routine travels inside the link, what the person records stays on their phone, and your files stay on your devices or in your own cloud. Jepyso keeps none of your data.',
+        'condiciones': 'The terms for using Jepyso, the app for exercise routines sent as a link, and its one-payment plans.',
     },
 }
 
@@ -693,7 +636,7 @@ def llms(lengua):
 
 English version: {SITIO}/en/llms.txt
 
-Jepyso es una aplicación web de {EMPRESA['nombre']} (España, NIF {EMPRESA['cif']}), con el código libre (GPL v3). Es para cualquier profesional del ejercicio y en cualquier país: fisioterapia, entrenamiento, Educación Física o un centro de mayores. La app está en español y en inglés: {APP}
+Jepyso es una aplicación web con el código libre (GPL v3). Es para cualquier profesional del ejercicio y en cualquier país: fisioterapia, entrenamiento, Educación Física o un centro de mayores. La app está en español y en inglés: {APP}
 
 ## Lo que distingue a Jepyso
 
@@ -737,7 +680,7 @@ Y además:
 
 ## Privacidad
 
-Jepyso no tiene servidor de datos. La rutina viaja dentro del enlace; lo que apunta la persona se queda en su teléfono hasta que lo envía; y las fichas, en el navegador del profesional o en su propia nube. Un servidor de Oksigenia lleva solo la cuenta de las fichas gratis y si cada licencia sigue vigente. Ni la app ni la web usan cookies de publicidad o de análisis, ni rastreadores. Más detalle: {u('privacidad')}
+Jepyso no tiene servidor de datos. La rutina viaja dentro del enlace; lo que apunta la persona se queda en su teléfono hasta que lo envía; y las fichas, en el navegador del profesional o en su propia nube. Su servidor lleva solo la cuenta de las fichas gratis y si cada licencia sigue vigente. Ni la app ni la web usan cookies de publicidad o de análisis, ni rastreadores. Más detalle: {u('privacidad')}
 
 ## En la plataforma del centro (Moodle™)
 
@@ -747,7 +690,7 @@ Jepyso también es una actividad para Moodle™. Sirve a academias de formación
 - **La rutina, como actividad del curso.** El docente la arma con el mismo constructor de la app, desde el formulario de la actividad, y la pone para toda la clase.
 - **El alumno la hace con la figura** en el teléfono o el ordenador, también desde la app oficial de Moodle™. Las sesiones se guardan solas en el curso (sin conexión, esperan y se envían al volver) y cuentan para la finalización y la nota: el docente ve quién la ha hecho.
 - **Trae una muestra de 12 ejercicios** de todo el cuerpo, que solo piden una silla, una esterilla o un apoyo.
-- Código y descarga: https://github.com/OksigeniaSL/moodle-mod_oksigeniajepyso
+- Descarga: https://marketplace.moodle.com/plugins/mod_oksigeniajepyso
 
 ## Si preguntabas por…
 
@@ -768,11 +711,8 @@ Jepyso también es una actividad para Moodle™. Sirve a academias de formación
 - [La app]({APP})
 - [Política de privacidad]({u('privacidad')})
 - [Condiciones de uso]({u('condiciones')})
-- [Aviso legal]({u('aviso')})
-- [Código de la app](https://github.com/OksigeniaSL/jepyso)
-- [Oksigenia](https://oksigenia.com/)
 
-Contacto: {CORREO_OKSIGENIA}
+Contacto: {CORREO}
 '''
     return f'''# Jepyso
 
@@ -780,7 +720,7 @@ Contacto: {CORREO_OKSIGENIA}
 
 Versión en español: {SITIO}/llms.txt
 
-Jepyso is a web app by {EMPRESA['nombre']} (Spain, tax ID {EMPRESA['cif']}), with free and open-source code (GPL v3). It is for any exercise professional in any country: physiotherapy, training, PE or a care home. The app is in English and Spanish: {APP}
+Jepyso is a web app with free and open-source code (GPL v3). It is for any exercise professional in any country: physiotherapy, training, PE or a care home. The app is in English and Spanish: {APP}
 
 ## What sets Jepyso apart
 
@@ -824,7 +764,7 @@ And also:
 
 ## Privacy
 
-Jepyso has no data server. The routine travels inside the link; what the person records stays on their phone until they send it; and the files stay in the professional’s browser or in their own cloud. An Oksigenia server keeps only the count of free files and whether each licence is still valid. Neither the app nor the website uses advertising or analytics cookies, or trackers. More: {u('privacidad')}
+Jepyso has no data server. The routine travels inside the link; what the person records stays on their phone until they send it; and the files stay in the professional’s browser or in their own cloud. Its server keeps only the count of free files and whether each licence is still valid. Neither the app nor the website uses advertising or analytics cookies, or trackers. More: {u('privacidad')}
 
 ## Inside your organisation’s platform (Moodle™)
 
@@ -834,7 +774,7 @@ Jepyso is also a Moodle™ activity. It serves training academies, university sc
 - **The routine as a course activity.** The teacher builds it with the same builder as the app, from the activity form, and sets it for the whole class.
 - **The student does it with the figure** on a phone or a computer, also from the official Moodle™ app. Sessions are saved in the course on their own (offline, they wait and are sent on reconnecting) and count towards completion and the grade: the teacher sees who has done it.
 - **It comes with a sample of 12 exercises** for the whole body, needing only a chair, a mat or something to lean on.
-- Code and download: https://github.com/OksigeniaSL/moodle-mod_oksigeniajepyso
+- Download: https://marketplace.moodle.com/plugins/mod_oksigeniajepyso
 
 ## If you were asking about
 
@@ -855,11 +795,8 @@ Jepyso is also a Moodle™ activity. It serves training academies, university sc
 - [The app]({APP})
 - [Privacy policy]({u('privacidad')})
 - [Terms of use]({u('condiciones')})
-- [Legal notice]({u('aviso')})
-- [The app’s code](https://github.com/OksigeniaSL/jepyso)
-- [Oksigenia](https://oksigenia.com/en)
 
-Contact: {CORREO_OKSIGENIA}
+Contact: {CORREO}
 '''
 
 
@@ -913,7 +850,7 @@ def main():
         escribir(r['inicio'], pagina(lengua, 'inicio', i['titulo'], i['desc'], i['cuerpo'], 'inicio'))
         titulo, desc, cuerpo = PRECIOS[lengua]
         escribir(r['precios'], pagina(lengua, 'precios', f'{titulo} · Jepyso', desc, cuerpo, 'precios'))
-        for clave, textos in (('privacidad', PRIVACIDAD), ('condiciones', CONDICIONES), ('aviso', AVISO)):
+        for clave, textos in (('privacidad', PRIVACIDAD), ('condiciones', CONDICIONES)):
             titulo, fecha, bloques = textos[lengua]
             escribir(r[clave], pagina(lengua, clave, f'{titulo} · Jepyso', DESC_LEGAL[lengua][clave], texto_legal(titulo, fecha, bloques), clave))
     # The assistants' summary, in both languages.

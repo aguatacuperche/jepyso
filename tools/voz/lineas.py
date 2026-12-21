@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Every sentence the player's voice says (app/voz.js and its callers in app/app.js), as the TSV of the common voice
-generator of Oksigenia (hq, agents/arte/kit/voz/voz.py --lines): key, voice, text. For phones without a Spanish voice
+generator (hq, agents/arte/kit/voz/voz.py --lines): key, voice, text. For phones without a Spanish voice
 of their own (the in-app browser of the Moodle app, Brave): the player plays these takes instead.
 
 The key of each sentence is the start of the SHA-1 of its text, the same name the player looks for (app/voz.js).

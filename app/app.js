@@ -13,14 +13,14 @@ import { MAPA, PUNTOS } from './mapa.js';
 import { PROGRAMAS } from './programas.js';
 import { medida, dibujar, actualizar } from './goniometro.js';
 import {
-  preparar, PESTANAS, INSTALABLE, firma, ayuda, avisoPestana, etapasArmar, textosArmar, pasoPara, bandaArmar, alPintarArmar, alPulsarArmar, alEscribirArmar,
+  preparar, PESTANAS, INSTALABLE, ayuda, avisoPestana, etapasArmar, textosArmar, pasoPara, bandaArmar, alPintarArmar, alPulsarArmar, alEscribirArmar,
   antesDeArmar, entregar, alBorrarPlantilla, alAbrir, alGuardar, avisoPersona, destinoMarca, tarjetaEnviar, tarjetaSinNada, tarjetaRecordatorio, invitacion,
   pieFin, textoFin, textoDejar, textoSinSitio, alPulsarRutina, direccion, vista, inicio,
 } from './entorno.js';
 import { RAIZ } from './raiz.js';
 
 // The language first (idioma.js): every text below is written in it, from the first screen on. The page's title and
-// Oksigenia's accessibility panel (which redraws itself when its locale changes) follow it.
+// the accessibility panel (which redraws itself when its locale changes) follow it.
 await cargarIdioma();
 document.title = t('Rutina');
 document.querySelector('oksigenia-access-panel')?.setAttribute('locale', idioma());
@@ -56,7 +56,7 @@ const ICONO = {
   girar: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>',
   ayuda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
   idioma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.6 3.5 5.6 3.5 9s-1.1 6.4-3.5 9c-2.4-2.6-3.5-5.6-3.5-9S9.6 5.6 12 3z"/></svg>',
-  // Oksigenia's accessibility sign, the one the panel's own button wears on every Oksigenia website.
+  // The accessibility sign, the one the panel's own button wears.
   acceso: '<svg viewBox="0 0 122.88 122.88" fill="currentColor"><path d="M61.44,0A61.46,61.46,0,1,1,18,18,61.21,61.21,0,0,1,61.44,0Zm-.39,74.18L52.1,98.91a4.94,4.94,0,0,1-2.58,2.83A5,5,0,0,1,42.7,95.5l6.24-17.28a26.3,26.3,0,0,0,1.17-4,40.64,40.64,0,0,0,.54-4.18c.24-2.53.41-5.27.54-7.9s.22-5.18.29-7.29c.09-2.63-.62-2.8-2.73-3.3l-.44-.1-18-3.39A5,5,0,0,1,27.08,46a5,5,0,0,1,5.05-7.74l19.34,3.63c.77.07,1.52.16,2.31.25a57.64,57.64,0,0,0,7.18.53A81.13,81.13,0,0,0,69.9,42c.9-.1,1.75-.21,2.6-.29l18.25-3.42A5,5,0,0,1,94.5,39a5,5,0,0,1,1.3,7,5,5,0,0,1-3.21,2.09L75.15,51.37c-.58.13-1.1.22-1.56.29-1.82.31-2.72.47-2.61,3.06.08,1.89.31,4.15.61,6.51.35,2.77.81,5.71,1.29,8.4.31,1.77.6,3.19,1,4.55s.79,2.75,1.39,4.42l6.11,16.9a5,5,0,0,1-6.82,6.24,4.94,4.94,0,0,1-2.58-2.83L63,74.23,62,72.4l-1,1.78Zm.39-53.52a8.83,8.83,0,1,1-6.24,2.59,8.79,8.79,0,0,1,6.24-2.59Zm36.35,4.43a51.42,51.42,0,1,0,15,36.35,51.27,51.27,0,0,0-15-36.35Z"/></svg>',
 };
 
@@ -227,10 +227,9 @@ async function figuraEn(contenedor, c = 'a') {
 let pestanas = null;
 let firmaPro = null;
 
-// Oksigenia signs every website it makes (shared/sitios-publicos.md): the line with its link, and beside it the button
-// that opens the accessibility panel (index.html). The professional has it at the foot of the rail, or at the end of
+// The foot of the app: the button that opens the accessibility panel (index.html), and beside it the language and the
+// light or dark switch. The professional has it at the foot of the rail, or at the end of
 // the page on a phone; the person, quiet at the end of the list, under the routine and away from «Empezar».
-const FIRMA = `<p class="firma-linea">${firma()}</p>`;
 const botonAcceso = `<button type="button" class="firma-acceso" data-acceso aria-haspopup="dialog">${ICONO.acceso}<span>${t('Accesibilidad')}</span></button>`;
 // The language switch, beside «Accesibilidad» (and «Ayuda»): the other language, in its own name. The page starts again
 // in it, and the choice stays on this device (idioma.js). Routines, summaries and files read the same in both.
@@ -259,7 +258,7 @@ function cambiarTema() {
   pintarTema();
 }
 sistemaOscuro.addEventListener?.('change', pintarTema);
-const firmaPersona = `<div class="firma firma-persona"><span class="firma-botones">${botonAcceso}${botonIdioma}${botonTema}</span>${FIRMA}</div>`;
+const firmaPersona = `<div class="firma firma-persona"><span class="firma-botones">${botonAcceso}${botonIdioma}${botonTema}</span></div>`;
 // Help and contact for the professional, beside «Accesibilidad»: what is asked most, and where to write. Someone who
 // arrives from an app store finds them in the app itself.
 const botonAyuda = `<button type="button" class="firma-acceso" data-ayuda aria-haspopup="dialog">${ICONO.ayuda}<span>${t('Ayuda')}</span></button>`;
@@ -306,7 +305,7 @@ function marcoApp(h) {
     document.body.append(pestanas);
     firmaPro = document.createElement('footer');
     firmaPro.className = 'firma firma-pro';
-    firmaPro.innerHTML = botonAyuda + botonAcceso + botonIdioma + botonTema + FIRMA;
+    firmaPro.innerHTML = botonAyuda + botonAcceso + botonIdioma + botonTema;
     document.body.append(firmaPro);
   }
   if (firmaPro) firmaPro.hidden = !pro;

@@ -1,7 +1,7 @@
-// The paid version's licence (Oksigenia's design, 14-11-2026). A key signed by Oksigenia with Ed25519:
+// The paid version's licence (14-11-2026). A key signed by Jepyso with Ed25519:
 // base64url(payload) + "." + base64url(signature), no padding. The payload is the JSON
 // {"p":"jepyso","s":"consulta","c":"<the account's e-mail, lower case>","f":"YYYY-MM-DD","n":"<order>"}, signed byte
-// for byte. One payment, no expiry. It is checked here, with no connection, against Oksigenia's public key, and it only
+// for byte. One payment, no expiry. It is checked here, with no connection, against Jepyso's public key, and it only
 // counts with the cloud connected to that same account (Google Drive, Dropbox or OneDrive, whose e-mail must be the
 // licence's): a key passed to a colleague is no use to them. It arrives in a link (#licencia=…, a fragment: no server
 // sees it) or pasted. Nothing about it is sent anywhere.
@@ -11,8 +11,8 @@ import { t } from './idioma.js';
 const CLAVE_PUBLICA = 'WyU9AFvH45c_mKFK4-E4Qj2BZ4mRChFm6BNOVS5n8Z0';
 const deBase64url = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
-// Whatever Oksigenia signs with this key (a licence, a free file's ticket): its payload once the signature is checked,
-// { datos } or { motivo }. motivo: «formato» (not a signed key), «firma» (not signed by Oksigenia, or changed),
+// Whatever Jepyso signs with this key (a licence, a free file's ticket): its payload once the signature is checked,
+// { datos } or { motivo }. motivo: «formato» (not a signed key), «firma» (not signed by Jepyso, or changed),
 // «navegador» (this browser cannot check Ed25519 signatures).
 export async function verificarFirma(clave) {
   const partes = String(clave || '').trim().split('.');
@@ -82,11 +82,11 @@ export const licenciaActiva = () => estado.activa;
 export const topeLicencia = () => estado.tope || TOPE_MAXIMO;
 // A key that verifies but whose account has not yet been seen on the Drive connection.
 export const licenciaPendiente = () => estado.valida && !estado.activa && !estado.anulada;
-// A licence Oksigenia cancelled (passed to another account): its files are read, not synced, and no new ones are made.
+// A cancelled licence (passed to another account): its files are read, not synced, and no new ones are made.
 export const licenciaAnulada = () => estado.valida && estado.anulada;
 
-// Whether the licence is still alive, asked to Oksigenia's server on every sync with the Drive, which already needs a
-// connection (Oksigenia, 16-11-2026: a licence moved to a new e-mail cancels the old one, so changing account
+// Whether the licence is still alive, asked to Jepyso's server on every sync with the Drive, which already needs a
+// connection (16-11-2026: a licence moved to a new e-mail cancels the old one, so changing account
 // gives no more room). The answer, «estado», is signed with the licence key, {"p":"jepyso","t":"estado","n",
 // "viva","f"}: about this order and dated within a week, so neither an invented answer nor an old one kept counts.
 // Without connection, without an answer or with one that does not check, nothing changes. True while it is alive.

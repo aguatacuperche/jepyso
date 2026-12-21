@@ -43,7 +43,6 @@ if (cm && pagina.rutina) history.replaceState(history.state, '', `${location.pat
 export const PESTANAS = [['#', 'Nueva rutina', 'mas'], ['#plantillas', 'Plantillas', 'plantillas']];
 // Moodle serves the app: nothing to install, and no worker of its own.
 export const INSTALABLE = false;
-export const firma = () => t('Jepyso, un producto de Oksigenia');
 export const avisoPestana = () => {};
 
 export const etapasArmar = (b) => [

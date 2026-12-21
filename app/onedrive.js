@@ -5,7 +5,7 @@
 import { t } from './idioma.js';
 import { pedirPermiso, canjear } from './oauth.js';
 
-// Oksigenia's registration «Jepyso» in its Entra directory (single-page application, PKCE). Public by design: it names
+// Jepyso's registration «Jepyso» in its Entra directory (single-page application, PKCE). Public by design: it names
 // the app, and there is no secret.
 export const CLIENTE = 'e52faaf4-fe0c-49d3-9950-d92bec40b060';
 const AUTORIDAD = 'https://login.microsoftonline.com/common/oauth2/v2.0';

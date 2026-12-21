@@ -15,9 +15,9 @@ It covers, in `reproductor/`:
 - `iconos/`: the icon of Jepyso;
 - `mapa.js`: the map of the body, traced from the body.
 - `voz/`: the recorded voice of the player (the count, its own sentences and those of the twelve exercises), said by
-  a brand voice of Oksigenia.
+  a voice of Jepyso.
 
-Attribution: «Oksigenia Jepyso, by Oksigenia SL (https://github.com/OksigeniaSL/jepyso)». The bodies are made from the base assets of
+Attribution: «Jepyso (https://jepyso.com)». The bodies are made from the base assets of
 MakeHuman, which are under CC0 (https://static.makehumancommunity.org/about/license.html).
 
 The other exercises of Jepyso and the figures of its web app are not part of this package and keep their own terms.

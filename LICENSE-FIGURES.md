@@ -1,4 +1,4 @@
-# The figures of Oksigenia Jepyso
+# The figures of Jepyso
 
 Copyright © 2026 Oksigenia SL. All rights reserved.
 
@@ -9,7 +9,7 @@ content, not code: the GPL of this repository does not cover them.
 So are the body map traced from the body, `app/mapa.js`, the plaster headers in `app/imagenes/` and the icons in `app/iconos/`. `app/modelos/musculos.js` is code and is under the GPL like
 the rest, and so are the tools that make the map and the stills (`tools/mapa-cuerpo/`, `tools/posters/`).
 
-Oksigenia SL grants anyone who runs Oksigenia Jepyso the right to use these figures, unchanged, within Jepyso, to
+Oksigenia SL grants anyone who runs Jepyso the right to use these figures, unchanged, within Jepyso, to
 build, send and follow exercise routines. They may not be copied, adapted, extracted or used in any other product or
 service, nor distributed apart from this repository.
 

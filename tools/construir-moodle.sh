@@ -60,12 +60,12 @@ n, k = re.subn(r'/\* \[app\.jepyso\.com\][^\n]*\n.*?/\* \[/app\.jepyso\.com\] \*
 if not k:
     sys.exit('estilos.css: the marks of [app.jepyso.com] are missing')
 open(p, 'w', encoding='utf-8').write(n)
-# The accessibility panel signs with a link to Oksigenia's website; here, with its name.
+# The accessibility panel's credit line never shows here (branding="none"); its link goes out of the code too.
 p = os.path.join(w, 'libs/oksigenia-access-panel/oksigenia-access-panel.js')
 s = open(p, encoding='utf-8').read()
-n, k = re.subn(r'<a href="https://oksigenia\.com"[^>]*>Oksigenia</a>', 'Oksigenia', s)
+n, k = re.subn(r'\$\{showBranding \? `<div class="oks-access-branding">.*?</div>` : ""\}', '', s)
 if k != 1:
-    sys.exit('the signature of the accessibility panel has changed')
+    sys.exit('the credit line of the accessibility panel has changed')
 open(p, 'w', encoding='utf-8').write(n)
 # The English of the screens: only the texts some module of the copy still says.
 codigo = ''

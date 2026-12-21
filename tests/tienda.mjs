@@ -32,7 +32,7 @@ try {
   await pagina.click('[data-ayuda]');
   await pagina.waitForSelector('dialog.hoja-ayuda[open]');
   const ayuda = await pagina.$eval('dialog.hoja-ayuda', (d) => ({ texto: d.textContent, enlaces: [...d.querySelectorAll('a')].map((a) => a.getAttribute('href')) }));
-  comprobar(ayuda.enlaces.includes('mailto:contacto@oksigenia.com'), `la ayuda no dice dónde escribir (${ayuda.enlaces})`);
+  comprobar(ayuda.enlaces.includes('mailto:privacidad@jepyso.com'), `la ayuda no dice dónde escribir (${ayuda.enlaces})`);
   comprobar(ayuda.texto.includes('Amplía tu plan en nuestra web.'), 'la ayuda no dice cómo ampliar el plan');
   const aCompra = await pagina.$$eval('a[href]', (l) => l.map((a) => a.getAttribute('href')));
   comprobar(!aCompra.some((h) => COMPRA.test(h)), `la app de la tienda lleva a la compra (${aCompra.filter((h) => COMPRA.test(h))})`);

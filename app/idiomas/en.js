@@ -5,7 +5,6 @@
 export default {
   // The page, the signature, the switch and help
   'Rutina': 'Routine',
-  'Jepyso, un producto de <a href="https://oksigenia.com">Oksigenia</a>': 'Jepyso, an <a href="https://oksigenia.com/en">Oksigenia</a> product',
   'Accesibilidad': 'Accessibility',
   'Modo claro': 'Light mode',
   'Modo oscuro': 'Dark mode',
@@ -23,7 +22,7 @@ export default {
   '¿Se puede cambiar la voz?': 'Can the voice be changed?',
   'Sí: al abrir su rutina, cada persona elige voz de mujer, voz de hombre o sin voz.': 'Yes: when they open their routine, each person chooses a woman’s voice, a man’s voice or no voice.',
   'Contacto': 'Contact',
-  '¿Algo no va como esperabas o tienes una idea? Escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.': 'Is something not working as you expected, or do you have an idea? Write to us at <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.',
+  '¿Algo no va como esperabas o tienes una idea? Escríbenos a <a href="mailto:{correo}">{correo}</a>.': 'Is something not working as you expected, or do you have an idea? Write to us at <a href="mailto:{correo}">{correo}</a>.',
   'Privacidad': 'Privacy',
   'Condiciones': 'Terms',
   'Entendido': 'Got it',
@@ -206,7 +205,7 @@ export default {
   'Ver la rutina como {nombre}': 'See the routine as {nombre}',
   'Ver la rutina como la persona': 'See the routine as the person',
   'El código QR y el enlace': 'The QR code and the link',
-  'Cuando la haga, te enviará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.': 'When they do it, they will send you their summary: open it on this device and it is saved in their file. Everything travels inside the link: it goes through no Oksigenia server.',
+  'Cuando la haga, te enviará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor.': 'When they do it, they will send you their summary: open it on this device and it is saved in their file. Everything travels inside the link: it goes through no server.',
   'Hecho: empezar otra rutina': 'Done: start another routine',
   // The person’s routine
   'Este enlace no se puede abrir': 'This link cannot be opened',
@@ -536,7 +535,7 @@ export default {
   'le queda {n} ficha nueva': '{n} new file left',
   'le quedan {n} fichas nuevas': '{n} new files left',
   'Tus fichas, con tu cuenta de Google': 'Your files, with your Google account',
-  'La versión gratis tiene {n} fichas por cuenta de Google. Entra con la tuya para abrirlas y para hacer fichas nuevas. Oksigenia solo guarda una huella de tu cuenta y el código de cada ficha: los nombres, las rutinas y los resúmenes se quedan en este aparato.': 'The free version has {n} files per Google account. Sign in with yours to open them and to make new ones. Oksigenia only keeps a fingerprint of your account and the code of each file: names, routines and summaries stay on this device.',
+  'La versión gratis tiene {n} fichas por cuenta de Google. Entra con la tuya para abrirlas y para hacer fichas nuevas. Jepyso solo guarda una huella de tu cuenta y el código de cada ficha: los nombres, las rutinas y los resúmenes se quedan en este aparato.': 'The free version has {n} files per Google account. Sign in with yours to open them and to make new ones. Jepyso only keeps a fingerprint of your account and the code of each file: names, routines and summaries stay on this device.',
   'Ahora no se puede hablar con Jepyso para abrir las fichas. Mira si hay conexión y vuelve a probar en un rato.': 'Jepyso cannot be reached right now to open your files. Check your connection and try again in a while.',
   'Google no ha dado por buena la entrada. Vuelve a entrar con tu cuenta.': 'Google did not accept the sign-in. Sign in again with your account.',
   'Demasiadas peticiones seguidas. Espera un minuto y vuelve a probar.': 'Too many requests in a row. Wait a minute and try again.',
@@ -544,7 +543,7 @@ export default {
   'Pégala aquí, o abre el enlace que te llegó con ella. Se activa al conectar tu nube (Google Drive, OneDrive o Dropbox) con la cuenta de la licencia.': 'Paste it here, or open the link that came with it. It is activated when you connect your cloud (Google Drive, OneDrive or Dropbox) with the licence’s account.',
   'Tu licencia': 'Your licence',
   'Eso no es una licencia de Jepyso: cópiala entera, sin espacios.': 'That is not a Jepyso licence: copy all of it, without spaces.',
-  'Esa licencia no es válida: no la ha firmado Oksigenia, o ha cambiado al copiarla.': 'That licence is not valid: it was not signed by Oksigenia, or it changed while being copied.',
+  'Esa licencia no es válida: no es de Jepyso, o ha cambiado al copiarla.': 'That licence is not valid: it is not a Jepyso licence, or it changed while being copied.',
   'Este navegador no puede comprobar licencias. Actualízalo, o usa Chrome, Edge, Safari o Firefox al día.': 'This browser cannot check licences. Update it, or use an up-to-date Chrome, Edge, Safari or Firefox.',
   'Profesional': 'Professional',
   'Centro': 'Centre',
@@ -556,8 +555,8 @@ export default {
   'Guardado en el curso.': 'Saved in the course.',
   'Guardado en este teléfono. Se pasará al curso en cuanto haya conexión.': 'Saved on this phone. It will go to the course as soon as there is a connection.',
   'Vista previa: lo que hagas aquí no se guarda en el curso.': 'Preview: what you do here is not saved in the course.',
-  '<strong>Esta licencia ya no vale:</strong> Oksigenia la ha pasado a otra cuenta. Tus fichas siguen aquí y se pueden leer, pero no se sincronizan ni se crean nuevas. Pega abajo tu licencia nueva.':
-    '<strong>This licence is no longer valid:</strong> Oksigenia has moved it to another account. Your files are still here and you can read them, but they are not synced and no new ones can be made. Paste your new licence below.',
+  '<strong>Esta licencia ya no vale:</strong> se ha pasado a otra cuenta. Tus fichas siguen aquí y se pueden leer, pero no se sincronizan ni se crean nuevas. Pega abajo tu licencia nueva.':
+    '<strong>This licence is no longer valid:</strong> it has been moved to another account. Your files are still here and you can read them, but they are not synced and no new ones can be made. Paste your new licence below.',
   // A routine to publish, and a circuit (21-11-2026)
   'Para una persona': 'For one person',
   'Para publicar': 'To publish',
@@ -567,8 +566,8 @@ export default {
     'To put on your website, your blog or your social media. Whoever opens it does it on their phone and sends you nothing back. With your page, a link back to it appears when they finish.',
   'La página tiene que empezar por https://': 'The page must start with https://',
   'Una rutina de ejercicios para hacer en tu teléfono, siguiendo a la figura:': 'An exercise routine to do on your phone, following the figure:',
-  'Pon el enlace en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono, y lo que apunte se queda en su teléfono. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.':
-    'Put the link on your website, your blog or your social media. Whoever opens it does it on their phone, and what they record stays on their phone. Everything travels inside the link: it does not go through any Oksigenia server.',
+  'Pon el enlace en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono, y lo que apunte se queda en su teléfono. Todo va dentro del enlace: no pasa por ningún servidor.':
+    'Put the link on your website, your blog or your social media. Whoever opens it does it on their phone, and what they record stays on their phone. Everything travels inside the link: it does not go through any server.',
   'Es más de {tope}.': 'That is more than {tope}.',
   'Volver a {sitio}': 'Back to {sitio}',
   'Queda apuntado en tu teléfono.': 'It is saved on your phone.',
@@ -598,7 +597,6 @@ export default {
   'O conócela en jepyso.com': 'Or find out more at jepyso.com',
   'Conoce Jepyso': 'Discover Jepyso',
   // Inside a Moodle course (tools/moodle/entorno.js)
-  'Jepyso, un producto de Oksigenia': 'Jepyso, an Oksigenia product',
   'Actividad': 'Activity',
   'El formulario de la actividad no está abierto detrás de esta ventana. Copia el código y pégalo allí.': 'The activity form is not open behind this window. Copy the code and paste it there.',
   'Copiar el código': 'Copy the code',

@@ -5,7 +5,7 @@
 // device is the same for every cloud (nube.js): this file only reads and writes the file.
 import { t } from './idioma.js';
 
-// Oksigenia's OAuth client (project jepyso-514617, in Oksigenia's Google account). Public by design: it names the app.
+// Jepyso's OAuth client (project jepyso-514617). Public by design: it names the app.
 export const CLIENTE = '728186575121-mqkqj3qhmkjrmfiqr31e2dv4gsfr9ttj.apps.googleusercontent.com';
 const AMBITO = 'https://www.googleapis.com/auth/drive.file';
 const API = 'https://www.googleapis.com/drive/v3';

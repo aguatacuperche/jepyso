@@ -1,5 +1,5 @@
 // The voice that guides a set: the words of each phase the first time round, then the count, and the countdown. First,
-// the takes recorded with Oksigenia's two brand voices in voz/ (tools/voz/: one short clip per sentence, played through
+// the takes recorded with Jepyso's two voices in voz/ (tools/voz/: one short clip per sentence, played through
 // Web Audio, the same way as the tones): each person chooses «Voz de mujer» (Mira) or «Voz de hombre» (Altair), and the
 // first time each phone gets one of the two at random, so neither is the default (Enrique, 15-11-2026). A sentence with
 // no take at hand (no connection the first time) is said by a Spanish voice of the phone itself (localService:

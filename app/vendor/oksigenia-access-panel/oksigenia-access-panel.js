@@ -120,6 +120,7 @@ function buildPanelHtml(opts) {
   const showPresets = opts.showPresets ?? true;
   const flatLayout = opts.flatLayout ?? false;
   const showFold = (opts.showFold ?? true) && showTrigger;
+  const showBranding = opts.showBranding ?? true;
   const trig = TRIGGER_ICONS[triggerIcon];
   const multi = (id, prefix, levels, label, icon, full = false) => {
     if (!enabled.has(id)) return "";
@@ -215,7 +216,7 @@ function buildPanelHtml(opts) {
       <button class="oks-access-reset" id="oks-reset" type="button">${escapeHtml(t.reset)}</button>
       ${showFold ? `<button class="oks-access-fold" id="oks-fold" type="button">${escapeHtml(t.fold)}</button>` : ""}
     </div>
-    <div class="oks-access-branding">${escapeHtml(t.dev)} <a href="https://oksigenia.com" target="_blank" rel="noopener noreferrer">Oksigenia</a></div>
+    ${showBranding ? `<div class="oks-access-branding">${escapeHtml(t.dev)} <a href="https://oksigenia.com" target="_blank" rel="noopener noreferrer">Oksigenia</a></div>` : ""}
   </div>
 </div>
 `;
@@ -1540,7 +1541,8 @@ var OBSERVED = [
   "nudge",
   "presets",
   "scope",
-  "fold"
+  "fold",
+  "branding"
 ];
 var STYLE_ID = "oksigenia-access-effects";
 var FILTERS_ID = "oksigenia-access-filters";
@@ -1691,6 +1693,7 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
     const showPresets = (this.getAttribute("presets") ?? "").trim().toLowerCase() !== "none";
     const fold = (this.getAttribute("fold") ?? "").trim().toLowerCase();
     const showFold = fold !== "none";
+    const showBranding = (this.getAttribute("branding") ?? "").trim().toLowerCase() !== "none";
     const html = buildPanelHtml({
       t: getTranslation(this.getLocale()),
       triggerIcon: this.getTriggerIcon(),
@@ -1699,6 +1702,7 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
       showTrigger,
       showPresets,
       showFold,
+      showBranding,
       lang: getTranslationLang(this.getLocale()),
       flatLayout: scope != null
       // scoped panels use the flat (no-category) layout
@@ -1728,3 +1732,5 @@ if (typeof customElements !== "undefined" && !customElements.get("oksigenia-acce
 }
 
 export { OksigeniaAccessPanelElement };
+//# sourceMappingURL=web-component.js.map
+//# sourceMappingURL=web-component.js.map

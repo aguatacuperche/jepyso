@@ -1,4 +1,4 @@
-# Oksigenia Jepyso
+# Jepyso
 
 [![Licencia: GPLv3](https://img.shields.io/badge/licencia-GPLv3+-blue.svg)](LICENSE)
 ![Estado](https://img.shields.io/badge/estado-en%20pa%C3%B1ales-red)

@@ -48,8 +48,8 @@ export function preparar(piezas) {
 export const PESTANAS = [['#', 'Nueva rutina', 'mas'], ['#personas', 'Personas', 'personas'], ['#plantillas', 'Plantillas', 'plantillas']];
 // It can be installed, and its worker (sw.js) keeps it for when there is no connection.
 export const INSTALABLE = true;
-// Oksigenia signs every website it makes (shared/sitios-publicos.md): the line with its link.
-export const firma = () => t('Jepyso, un producto de <a href="https://oksigenia.com">Oksigenia</a>');
+// Where to write.
+const CORREO = 'privacidad@jepyso.com';
 
 // The steps on top of the builder: the key, the name and what is done of each.
 export const etapasArmar = (b) => [
@@ -211,7 +211,7 @@ export function ayuda() {
     ${pregunta(t('¿Se puede cambiar la voz?'), t('Sí: al abrir su rutina, cada persona elige voz de mujer, voz de hombre o sin voz.'))}
     <section class="ayuda-contacto">
       <h3>${t('Contacto')}</h3>
-      <p>${t('¿Algo no va como esperabas o tienes una idea? Escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.')}</p>
+      <p>${t('¿Algo no va como esperabas o tienes una idea? Escríbenos a <a href="mailto:{correo}">{correo}</a>.', { correo: CORREO })}</p>
       <p class="ayuda-enlaces"><a href="${web().privacidad}" target="_blank" rel="noopener">${t('Privacidad')}</a><a href="${web().condiciones}" target="_blank" rel="noopener">${t('Condiciones')}</a><a href="${web().inicio}" target="_blank" rel="noopener">jepyso.com</a></p>
     </section>`;
 }
@@ -419,8 +419,8 @@ export async function entregar(b, rutina, empezarOtra = null) {
       <div class="enlace-texto">${esc(url)}</div>
     </details>
     <p class="hoja-pie">${rutina.o
-      ? t('Pon el enlace en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono, y lo que apunte se queda en su teléfono. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.')
-      : t('Cuando la haga, te enviará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.')}</p>
+      ? t('Pon el enlace en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono, y lo que apunte se queda en su teléfono. Todo va dentro del enlace: no pasa por ningún servidor.')
+      : t('Cuando la haga, te enviará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor.')}</p>
     ${empezarOtra ? `<button type="button" class="boton secundario hoja-otra" data-h="otra">${t('Hecho: empezar otra rutina')}</button>` : ''}`;
   document.body.appendChild(dialogo);
   const volverA = document.activeElement;
@@ -529,7 +529,7 @@ function recordatorio({ r, codigo, totalSeg }) {
   const titulo = r.x > 1 ? t('Tu rutina de ejercicios ({x} veces al día)', { x: r.x }) : t('Tu rutina de ejercicios');
   const aviso = r.de ? t('{titulo}, de {de}', { titulo, de: r.de }) : titulo;
   const ics = archivoCalendario([
-    'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Oksigenia//Jepyso//${idioma().toUpperCase()}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Jepyso//Jepyso//${idioma().toUpperCase()}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:${hashCorto(codigo)}-${fecha}@jepyso`, `DTSTAMP:${ahora}`, `DTSTART:${fecha}T${hora}`,
     `DURATION:PT${Math.max(5, Math.round(totalSeg / 60))}M`, 'RRULE:FREQ=DAILY', `SUMMARY:${textoCalendario(aviso)}`,
     `DESCRIPTION:${textoCalendario(t('Ábrela aquí: {url}', { url }))}`, `URL:${url}`,
@@ -760,7 +760,7 @@ function seccionNube() {
     ${antes && !licenciaAnulada() ? `<p class="ayuda cambio-nube">${t('Al sincronizar, lo de este aparato se junta con lo que haya en tu {nube}. Lo que tienes en {antes} se queda allí, sin tocar.', { nube: nube.nombre, antes: NUBES[antes].nombre })}</p>` : ''}
     ${pendiente ? `<p class="ayuda">${t('<strong>Para activar tu licencia,</strong> conecta el {nube} con la cuenta {cuenta}.', { nube: nube.corto, cuenta: esc(licencia().cuenta) })}</p>` : ''}
     ${licenciaAnulada()
-    ? `<p class="ayuda licencia-anulada">${t('<strong>Esta licencia ya no vale:</strong> Oksigenia la ha pasado a otra cuenta. Tus fichas siguen aquí y se pueden leer, pero no se sincronizan ni se crean nuevas. Pega abajo tu licencia nueva.')}</p>`
+    ? `<p class="ayuda licencia-anulada">${t('<strong>Esta licencia ya no vale:</strong> se ha pasado a otra cuenta. Tus fichas siguen aquí y se pueden leer, pero no se sincronizan ni se crean nuevas. Pega abajo tu licencia nueva.')}</p>`
     : `${licencia().valida ? `<p class="ayuda plan">${t('Plan {nombre}: hasta {n} personas con ficha, de por vida. Licencia de {cuenta}.', { nombre: esc(nombrePlan(topeLicencia())), n: topeLicencia(), cuenta: esc(licencia().cuenta) })}</p>` : ''}
     <div class="botones"><button type="button" class="boton" data-accion="sincronizar-nube">${t('Sincronizar con {nube}', { nube: nube.nombre })}</button></div>`}
     <p class="aviso-nube" aria-live="polite">${ultimaSincronia(id)}</p>
@@ -778,7 +778,7 @@ function seccionCuenta() {
     : '<div class="hueco-google"></div>';
   return `<section class="general cuenta-fichas${cerradas && !correo ? ' pide' : ''}">
     <h2>${t('Tus fichas, con tu cuenta de Google')}</h2>
-    ${correo ? '' : `<p class="ayuda">${t('La versión gratis tiene {n} fichas por cuenta de Google. Entra con la tuya para abrirlas y para hacer fichas nuevas. Oksigenia solo guarda una huella de tu cuenta y el código de cada ficha: los nombres, las rutinas y los resúmenes se quedan en este aparato.', { n: LIMITE_GRATIS })}</p>`}
+    ${correo ? '' : `<p class="ayuda">${t('La versión gratis tiene {n} fichas por cuenta de Google. Entra con la tuya para abrirlas y para hacer fichas nuevas. Jepyso solo guarda una huella de tu cuenta y el código de cada ficha: los nombres, las rutinas y los resúmenes se quedan en este aparato.', { n: LIMITE_GRATIS })}</p>`}
     ${estado}
     <p class="aviso-vales" aria-live="polite">${esc(avisoVales())}</p>
   </section>`;
@@ -797,7 +797,7 @@ function seccionLicencia() {
 // Shown through t(), as the keys of their translation.
 const MOTIVOS_LICENCIA = {
   formato: 'Eso no es una licencia de Jepyso: cópiala entera, sin espacios.',
-  firma: 'Esa licencia no es válida: no la ha firmado Oksigenia, o ha cambiado al copiarla.',
+  firma: 'Esa licencia no es válida: no es de Jepyso, o ha cambiado al copiarla.',
   navegador: 'Este navegador no puede comprobar licencias. Actualízalo, o usa Chrome, Edge, Safari o Firefox al día.',
 };
 
