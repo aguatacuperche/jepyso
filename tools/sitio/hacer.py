@@ -17,7 +17,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DEST = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, 'dist', 'sitio')
 APP = 'https://app.jepyso.com/'
 SITIO = 'https://jepyso.com'
-PLAY = 'https://play.google.com/store/apps/details?id=com.oksigenia.jepyso'  # the Android app (a TWA of APP)
+PLAY = 'https://play.google.com/store/apps/details?id=com.jepyso.app'  # the Android app (a TWA of APP)
 INDEXNOW = 'a82c52154787ee1d911b4ccb67a68f07'
 ACTUALIZADO = {'es': '16 de noviembre de 2026', 'en': '16 November 2026'}
 PANEL_V = '0.14.0'

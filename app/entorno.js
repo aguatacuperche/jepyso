@@ -288,7 +288,7 @@ const web = () => (idioma() === 'en'
 // invitation to make their own, with the routine and after the session. On Android it leads to the app on Google Play;
 // elsewhere, to jepyso.com. Never inside the Google Play app, where nothing leads to buying. «donde»: «lista» (the list,
 // on a phone), «panel» (the panel at the right, wide) or «fin» (after the session).
-const PLAY = 'https://play.google.com/store/apps/details?id=com.oksigenia.jepyso';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.jepyso.app';
 export function invitacion(r, donde) {
   if (!r.g || enAppDeLaTienda) return '';
   const titulo = `invitacion-${donde}`;
