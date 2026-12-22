@@ -79,10 +79,10 @@ try {
     comprobar(await firma.isVisible() && (await firma.locator('a').count()) === 0, `${tema}: el pie del profesional no se ve, o enlaza fuera`);
     await firma.locator('[data-acceso]').click();
     await ancho.waitForTimeout(400);
-    comprobar(await ancho.evaluate(() => { const p = document.querySelector('oksigenia-access-panel')?.shadowRoot?.querySelector('#oks-panel'); return !!p && p.getBoundingClientRect().width > 200; }),
+    comprobar(await ancho.evaluate(() => { const p = document.querySelector('jepyso-access-panel')?.shadowRoot?.querySelector('#oks-panel'); return !!p && p.getBoundingClientRect().width > 200; }),
       `${tema}: «Accesibilidad» no abre el panel`);
     const ajenos = await ancho.evaluate(() => {
-      const panel = document.querySelector('oksigenia-access-panel')?.shadowRoot;
+      const panel = document.querySelector('jepyso-access-panel')?.shadowRoot;
       const texto = `${document.body.innerText}\n${panel?.textContent || ''}`;
       const enlaces = [...document.querySelectorAll('a[href]'), ...(panel?.querySelectorAll('a[href]') || [])].map((a) => a.href);
       return { nombra: /oksigenia/i.test(texto), enlaces: enlaces.filter((h) => /oksigenia/i.test(h)) };

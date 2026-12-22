@@ -117,7 +117,7 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
   <link rel="preload" href="/fuentes/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/tema.js?v={VERSION}"></script>
   <link rel="stylesheet" href="/estilos.css?v={VERSION}">
-  <script type="module" src="/vendor/oksigenia-access-panel/oksigenia-access-panel.js?v={PANEL_V}"></script>
+  <script type="module" src="/vendor/access-panel/access-panel.js?v={PANEL_V}"></script>
   <script type="module" src="/sitio.js?v={VERSION}"></script>{PORTADA_HEAD if clave == 'inicio' else ''}{datos_estructurados(lengua, clave)}
 </head>
 <body{' class="inicio"' if clave == 'inicio' else ''}>
@@ -142,8 +142,8 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
       <a class="pie-correo" href="mailto:{CORREO}">{CORREO}</a>
     </nav>
   </footer>
-  <oksigenia-access-panel trigger="none" branding="none" locale="{lengua}" position="bottom-left" storage-key="jepyso-sitio"
-    controls="text-size,line-height,letter-spacing,readable-font,dyslexia-font,contrast,highlight-links,colorblind,reading-guide,big-cursor,big-targets,pause-anim,focus"></oksigenia-access-panel>
+  <jepyso-access-panel trigger="none" branding="none" locale="{lengua}" position="bottom-left" storage-key="jepyso-sitio"
+    controls="text-size,line-height,letter-spacing,readable-font,dyslexia-font,contrast,highlight-links,colorblind,reading-guide,big-cursor,big-targets,pause-anim,focus"></jepyso-access-panel>
 </body>
 </html>
 '''
@@ -837,7 +837,7 @@ def main():
         shutil.copy(os.path.join(aqui, f'tarjeta-{lengua}.jpg'), os.path.join(DEST, 'imagenes'))
     shutil.copy(os.path.join(app, 'iconos', 'icono.svg'), DEST)
     shutil.copy(os.path.join(app, 'iconos', 'apple-touch-icon.png'), DEST)
-    shutil.copytree(os.path.join(app, 'vendor', 'oksigenia-access-panel'), os.path.join(DEST, 'vendor', 'oksigenia-access-panel'))
+    shutil.copytree(os.path.join(app, 'vendor', 'access-panel'), os.path.join(DEST, 'vendor', 'access-panel'))
     shutil.copytree(os.path.join(app, 'vendor', 'qrcode'), os.path.join(DEST, 'vendor', 'qrcode'))
     copiar_figura(app, DEST)
     os.makedirs(os.path.join(DEST, 'imagenes', 'ejercicios'))

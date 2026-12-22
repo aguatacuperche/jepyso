@@ -176,7 +176,7 @@ try {
   const ayuda = await armar.innerText('dialog.hoja-ayuda');
   comprobar(ayuda.includes('¿Cómo pongo la rutina en la actividad?') && !/licencia|plan de pago|nube|gratis/i.test(ayuda), `la ayuda del constructor no es la del curso (${ayuda})`);
   await armar.click('dialog.hoja-ayuda .hoja-como-pie .boton');
-  const salidas = await armar.evaluate(() => [...document.querySelectorAll('a[href]'), ...(document.querySelector('oksigenia-access-panel')?.shadowRoot?.querySelectorAll('a[href]') || [])]
+  const salidas = await armar.evaluate(() => [...document.querySelectorAll('a[href]'), ...(document.querySelector('jepyso-access-panel')?.shadowRoot?.querySelectorAll('a[href]') || [])]
     .map((a) => a.href).filter((h) => !h.startsWith(location.origin)));
   comprobar(!salidas.length, `el constructor lleva fuera del sitio: ${salidas.join(', ')}`);
   // A circuit, for the activity too.

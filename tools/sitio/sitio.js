@@ -4,7 +4,7 @@ import '/espaldera.js';
 
 document.addEventListener('click', (ev) => {
   if (!ev.target.closest('[data-acceso]')) return;
-  document.querySelector('oksigenia-access-panel')?.open?.();
+  document.querySelector('jepyso-access-panel')?.open?.();
 });
 
 // Light or dark: the device's until someone turns the goniometer, and then theirs, kept on this device (tema.js puts it

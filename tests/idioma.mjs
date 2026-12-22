@@ -91,7 +91,7 @@ function recoger() {
   const out = [];
   for (const l of document.body.innerText.split('\n')) if (l.trim()) out.push({ a: '', t: l });
   for (const el of document.querySelectorAll('[aria-label], [title], [placeholder], [alt]')) {
-    if (el.closest('oksigenia-access-panel') || !visible(el)) continue;
+    if (el.closest('jepyso-access-panel') || !visible(el)) continue;
     for (const a of ['aria-label', 'title', 'placeholder', 'alt']) {
       const v = el.getAttribute(a);
       if (v && v.trim()) out.push({ a, t: v });
@@ -244,7 +244,7 @@ try {
     const lenguas = await p.evaluate(() => [...navigator.languages]);
     comprobar(/^en\b/i.test(lenguas[0] || ''), `el navegador de la prueba no está en inglés (${lenguas})`);
     comprobar((await p.getAttribute('html', 'lang')) === 'en', `<html lang> no es «en» (${await p.getAttribute('html', 'lang')})`);
-    const locale = await p.evaluate(() => document.querySelector('oksigenia-access-panel')?.getAttribute('locale'));
+    const locale = await p.evaluate(() => document.querySelector('jepyso-access-panel')?.getAttribute('locale'));
     comprobar(/^en\b/i.test(locale || ''), `el panel de accesibilidad no está en inglés (locale="${locale}")`);
     const acceso = normal(await p.locator('.firma-pro [data-acceso]').innerText());
     comprobar(acceso && !esEspanol(acceso), `el botón de accesibilidad no está en inglés («${acceso}»)`);

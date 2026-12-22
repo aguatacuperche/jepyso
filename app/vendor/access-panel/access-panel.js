@@ -216,7 +216,7 @@ function buildPanelHtml(opts) {
       <button class="oks-access-reset" id="oks-reset" type="button">${escapeHtml(t.reset)}</button>
       ${showFold ? `<button class="oks-access-fold" id="oks-fold" type="button">${escapeHtml(t.fold)}</button>` : ""}
     </div>
-    ${showBranding ? `<div class="oks-access-branding">${escapeHtml(t.dev)} <a href="https://oksigenia.com" target="_blank" rel="noopener noreferrer">Oksigenia</a></div>` : ""}
+    
   </div>
 </div>
 `;
@@ -1281,8 +1281,8 @@ html[data-bs-theme="dark"], html[data-theme="dark"] { --oks-focus-auto: #6ea8fe;
    set it on :root for a dark theme so the highlight stays visible. The
    persistent "all interactive" dashed derives a 45% tint from it; the glow can
    be overridden on its own with --oks-focus-glow. */
-body.oks-a11y-focus a:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-focus button:not(oksigenia-access-panel):not(oksigenia-access-panel *),
+body.oks-a11y-focus a:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-focus button:not(jepyso-access-panel):not(jepyso-access-panel *),
 body.oks-a11y-focus input,
 body.oks-a11y-focus select,
 body.oks-a11y-focus textarea {
@@ -1308,7 +1308,7 @@ body.oks-a11y-contrast.oks-a11y-focus *:focus-visible {
 }
 
 body.oks-a11y-contrast,
-body.oks-a11y-contrast *:not(oksigenia-access-panel):not(oksigenia-access-panel *) {
+body.oks-a11y-contrast *:not(jepyso-access-panel):not(jepyso-access-panel *) {
   background-color: #000 !important;
   color: #ff0 !important;
   border-color: #ff0 !important;
@@ -1316,7 +1316,7 @@ body.oks-a11y-contrast *:not(oksigenia-access-panel):not(oksigenia-access-panel 
   box-shadow: none !important;
 }
 body.oks-a11y-contrast img { filter: grayscale(100%) contrast(120%) !important; }
-body.oks-a11y-contrast a:not(oksigenia-access-panel *) { color: #0ff !important; text-decoration: underline !important; }
+body.oks-a11y-contrast a:not(jepyso-access-panel *) { color: #0ff !important; text-decoration: underline !important; }
 
 /* High-contrast applies background:#000 to every descendant of body to flip
    the page to inverted colours. That selector also catches our own overlays
@@ -1379,12 +1379,12 @@ body.oks-a11y-contrast .oks-reading-mask { background-color: rgba(0, 0, 0, 0.85)
 /* Big targets: bump interactive hit-areas to WCAG 2.5.5 (44\xD744 minimum).
    Only adjusts padding + min-* \u2014 never display, so layouts that rely on
    inline flow or grid placement survive. Exempts our own shadow-DOM host. */
-body.oks-a11y-bigtargets a:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-bigtargets button:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-bigtargets [role="button"]:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-bigtargets input[type="checkbox"]:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-bigtargets input[type="radio"]:not(oksigenia-access-panel):not(oksigenia-access-panel *),
-body.oks-a11y-bigtargets summary:not(oksigenia-access-panel):not(oksigenia-access-panel *) {
+body.oks-a11y-bigtargets a:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-bigtargets button:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-bigtargets [role="button"]:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-bigtargets input[type="checkbox"]:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-bigtargets input[type="radio"]:not(jepyso-access-panel):not(jepyso-access-panel *),
+body.oks-a11y-bigtargets summary:not(jepyso-access-panel):not(jepyso-access-panel *) {
   min-height: 44px !important;
   min-width: 44px !important;
   padding: 8px 12px !important;
@@ -1544,8 +1544,8 @@ var OBSERVED = [
   "fold",
   "branding"
 ];
-var STYLE_ID = "oksigenia-access-effects";
-var FILTERS_ID = "oksigenia-access-filters";
+var STYLE_ID = "jepyso-access-effects";
+var FILTERS_ID = "jepyso-access-filters";
 var GUIDE_ID = "oks-reading-guide";
 var MASK_ID = "oks-reading-mask";
 var effectStyle = new DocumentStyle(STYLE_ID);
@@ -1585,7 +1585,7 @@ var VALID_POSITIONS = [
 ];
 var VALID_ICONS = ["vitruvian", "wheelchair", "eye", "universal", "porthole"];
 var fxSeq = 0;
-var OksigeniaAccessPanelElement = class extends HTMLElement {
+var AccessPanelElement = class extends HTMLElement {
   static get observedAttributes() {
     return OBSERVED;
   }
@@ -1727,10 +1727,8 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
     this.updateEffectsExclude(scope ?? "body");
   }
 };
-if (typeof customElements !== "undefined" && !customElements.get("oksigenia-access-panel")) {
-  customElements.define("oksigenia-access-panel", OksigeniaAccessPanelElement);
+if (typeof customElements !== "undefined" && !customElements.get("jepyso-access-panel")) {
+  customElements.define("jepyso-access-panel", AccessPanelElement);
 }
 
-export { OksigeniaAccessPanelElement };
-//# sourceMappingURL=web-component.js.map
-//# sourceMappingURL=web-component.js.map
+export { AccessPanelElement };

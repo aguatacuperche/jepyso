@@ -23,7 +23,7 @@ import { RAIZ } from './raiz.js';
 // the accessibility panel (which redraws itself when its locale changes) follow it.
 await cargarIdioma();
 document.title = t('Rutina');
-document.querySelector('oksigenia-access-panel')?.setAttribute('locale', idioma());
+document.querySelector('jepyso-access-panel')?.setAttribute('locale', idioma());
 
 const app = document.getElementById('app');
 const parametros = new URLSearchParams(location.search);
@@ -284,7 +284,7 @@ function abrirAyuda() {
   dialogo.querySelector('h2').focus({ preventScroll: true });
 }
 document.addEventListener('click', (ev) => {
-  if (ev.target.closest?.('[data-acceso]')) document.querySelector('oksigenia-access-panel')?.open?.();
+  if (ev.target.closest?.('[data-acceso]')) document.querySelector('jepyso-access-panel')?.open?.();
   if (ev.target.closest?.('[data-ayuda]')) abrirAyuda();
   if (ev.target.closest?.('[data-idioma]')) ponerIdioma(otroIdioma());
   if (ev.target.closest?.('[data-tema]')) cambiarTema();

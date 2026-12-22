@@ -29,7 +29,7 @@
   </script>
   <script src="vendor/qrcode/qrcode.js" defer></script>
   <script src="tema.js"></script>
-  <script type="module" src="vendor/oksigenia-access-panel/oksigenia-access-panel.js?v=0.14.0"></script>
+  <script type="module" src="vendor/access-panel/access-panel.js?v=0.14.0"></script>
 </head>
 <body>
   <main id="app"></main>
@@ -37,8 +37,8 @@
        over the figure or over «Empezar». No text size: the app is sized in px, so it would change nothing; the
        browser's zoom does it. Its locale, the page's lang and its title follow the
        language of the screens: app.js sets them before the first screen (the panel redraws itself in the new one). -->
-  <oksigenia-access-panel trigger="none" branding="none" locale="es" position="bottom-left" storage-key="jepyso"
-    controls="line-height,letter-spacing,readable-font,dyslexia-font,contrast,highlight-links,colorblind,reading-guide,big-cursor,big-targets,pause-anim,focus"></oksigenia-access-panel>
+  <jepyso-access-panel trigger="none" branding="none" locale="es" position="bottom-left" storage-key="jepyso"
+    controls="line-height,letter-spacing,readable-font,dyslexia-font,contrast,highlight-links,colorblind,reading-guide,big-cursor,big-targets,pause-anim,focus"></jepyso-access-panel>
   <script type="module" src="app.js"></script>
 </body>
 </html>

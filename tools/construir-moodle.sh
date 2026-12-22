@@ -60,13 +60,10 @@ n, k = re.subn(r'/\* \[app\.jepyso\.com\][^\n]*\n.*?/\* \[/app\.jepyso\.com\] \*
 if not k:
     sys.exit('estilos.css: the marks of [app.jepyso.com] are missing')
 open(p, 'w', encoding='utf-8').write(n)
-# The accessibility panel's credit line never shows here (branding="none"); its link goes out of the code too.
-p = os.path.join(w, 'libs/oksigenia-access-panel/oksigenia-access-panel.js')
-s = open(p, encoding='utf-8').read()
-n, k = re.subn(r'\$\{showBranding \? `<div class="oks-access-branding">.*?</div>` : ""\}', '', s)
-if k != 1:
-    sys.exit('the credit line of the accessibility panel has changed')
-open(p, 'w', encoding='utf-8').write(n)
+# The accessibility panel comes as tools/panel.py leaves it: without its credit line and under Jepyso's tag.
+p = os.path.join(w, 'libs/access-panel/access-panel.js')
+if 'oks-access-branding">' in open(p, encoding='utf-8').read():
+    sys.exit('the accessibility panel was not made with tools/panel.py')
 # The English of the screens: only the texts some module of the copy still says.
 codigo = ''
 for f in sorted(os.listdir(w)):
